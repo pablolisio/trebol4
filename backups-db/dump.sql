@@ -2,12 +2,12 @@
 -- PostgreSQL database dump
 --
 
-\restrict XF6e4ffU1KRVfTMbgzIiih2LMgA9xVIxrF4ehx9DEhCd9p74UdINCj4Cg1X4R1b
+\restrict dNdTsKsyuDAp2Rouf7h5t5esdWV6t7wh0h8AHUxadwQPBvDEXJxDbI3I78R6zZa
 
 -- Dumped from database version 17.6
 -- Dumped by pg_dump version 17.6
 
--- Started on 2025-09-14 01:12:19
+-- Started on 2026-07-15 13:54:19
 
 SET statement_timeout = 0;
 SET lock_timeout = 0;
@@ -32,9 +32,9 @@ CREATE DATABASE "FacturarOnLineDB" WITH TEMPLATE = template0 ENCODING = 'UTF8' L
 
 ALTER DATABASE "FacturarOnLineDB" OWNER TO facturaronline;
 
-\unrestrict XF6e4ffU1KRVfTMbgzIiih2LMgA9xVIxrF4ehx9DEhCd9p74UdINCj4Cg1X4R1b
+\unrestrict dNdTsKsyuDAp2Rouf7h5t5esdWV6t7wh0h8AHUxadwQPBvDEXJxDbI3I78R6zZa
 \connect "FacturarOnLineDB"
-\restrict XF6e4ffU1KRVfTMbgzIiih2LMgA9xVIxrF4ehx9DEhCd9p74UdINCj4Cg1X4R1b
+\restrict dNdTsKsyuDAp2Rouf7h5t5esdWV6t7wh0h8AHUxadwQPBvDEXJxDbI3I78R6zZa
 
 SET statement_timeout = 0;
 SET lock_timeout = 0;
@@ -48516,11 +48516,11 @@ ALTER TABLE ONLY public.solicitud_factura_venta
     ADD CONSTRAINT usuario_solicitante_fk FOREIGN KEY (usuario_solicitante_id) REFERENCES public.usuario(id);
 
 
--- Completed on 2025-09-14 01:12:20
+-- Completed on 2026-07-15 13:54:20
 
 --
 -- PostgreSQL database dump complete
 --
 
-\unrestrict XF6e4ffU1KRVfTMbgzIiih2LMgA9xVIxrF4ehx9DEhCd9p74UdINCj4Cg1X4R1b
+\unrestrict dNdTsKsyuDAp2Rouf7h5t5esdWV6t7wh0h8AHUxadwQPBvDEXJxDbI3I78R6zZa
 
