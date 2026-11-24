@@ -3,6 +3,7 @@ package com.proit.vista.compras.solicitudes.conversion;
 import java.util.ArrayList;
 import java.util.Calendar;
 import java.util.List;
+import java.util.Optional;
 
 import org.apache.log4j.Logger;
 import org.apache.wicket.ajax.AjaxRequestTarget;
@@ -22,8 +23,8 @@ import org.apache.wicket.model.Model;
 import org.apache.wicket.model.PropertyModel;
 import org.apache.wicket.request.mapper.parameter.PageParameters;
 
-import com.googlecode.wicket.jquery.ui.form.autocomplete.AutoCompleteTextField;
-import com.googlecode.wicket.jquery.ui.form.datepicker.AjaxDatePicker;
+import org.wicketstuff.jquery.ui.form.autocomplete.AutoCompleteTextField;
+import org.wicketstuff.jquery.ui.form.datepicker.AjaxDatePicker;
 import com.proit.modelo.ModoPago;
 import com.proit.modelo.TipoFactura;
 import com.proit.modelo.Usuario;
@@ -287,13 +288,18 @@ public class ConvertirAOPPage3CPySF extends ConvertirAOPPage3{
 			private static final long serialVersionUID = 1L;
 
 			@Override
-			public void onClick(AjaxRequestTarget target) {
+			public void onClick(Optional<AjaxRequestTarget> target) {
 				OrdenPago ordenPago = (OrdenPago)ConvertirAOPPage3CPySF.this.getDefaultModelObject();
 				Pago pago = new Pago();
 				pago.setModoPago(ModoPago.CHEQUE);
 				pago.setOrdenPago(ordenPago);
 				((OrdenPago)ConvertirAOPPage3CPySF.this.getDefaultModelObject()).getListadoPagos().add(pago);
-				target.add(chequesContainer);
+                if (target.isPresent()) {
+                    // Refresh the target component via AJAX
+                    target.get().add(chequesContainer);
+                } else {
+                    // Standard fallback request behavior (if needed)
+                }
 			}
 		});
 		
@@ -304,13 +310,18 @@ public class ConvertirAOPPage3CPySF extends ConvertirAOPPage3{
 			private static final long serialVersionUID = 1L;
 
 			@Override
-			public void onClick(AjaxRequestTarget target) {
+			public void onClick(Optional<AjaxRequestTarget> target) {
 				OrdenPago ordenPago = (OrdenPago)ConvertirAOPPage3CPySF.this.getDefaultModelObject();
 				Pago pago = new Pago();
 				pago.setModoPago(ModoPago.TRANSFERENCIA);
 				pago.setOrdenPago(ordenPago);
 				((OrdenPago)ConvertirAOPPage3CPySF.this.getDefaultModelObject()).getListadoPagos().add(pago);
-				target.add(transferenciasContainer);
+                if (target.isPresent()) {
+                    // Refresh the target component via AJAX
+                    target.get().add(transferenciasContainer);
+                } else {
+                    // Standard fallback request behavior (if needed)
+                }
 			}
 		});
 		

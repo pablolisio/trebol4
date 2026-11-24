@@ -16,13 +16,13 @@
 
 		<div class="panel panel-default">
 			<div class="panel-heading">
-				<h2 class="panel-title">
-					<img src="images/bank.png" alt="Bancos"/>
+				<h2 class="panel-title custom-title">
+                    <i class="fa-solid fa-building-columns fa-2xl custom-title-i-color">&nbsp;</i>
 					Bancos
 					<small><span wicket:id="secondaryTitle">Crear</span></small>
 				</h2>
 			</div>
-			<div class="panel-body" style="width: 70%;">
+			<div class="panel-body">
 			
 				<div class="errorLogin" wicket:id="feedback"></div>
 			
@@ -33,7 +33,7 @@
 				      <input type="text" class="form-control" placeholder="Nombre" wicket:id="nombre" autofocus autocomplete="off">
 				    </div>
 				  </div>
-				  <div class="form-group pull-right">
+				  <div class="pull-right">
 				  	<button type="submit" class="btn btn-success">Guardar</button>
 					<a href="bancos" class="btn btn-default">Cancelar</a>
 				  </div>

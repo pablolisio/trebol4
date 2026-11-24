@@ -101,7 +101,7 @@ public class SolicitudesFacturaVentaPage extends FacturarOnLineBasePage {
 		final AjaxButton filterButton = new AjaxButton("buscar") {
 			private static final long serialVersionUID = 1L;
 			@Override
-			protected void onSubmit(AjaxRequestTarget target, Form<?> form) {
+			protected void onSubmit(AjaxRequestTarget target) {
 				super.onSubmit();
 				actualizarContainer(container, target);
 			}
@@ -188,9 +188,9 @@ public class SolicitudesFacturaVentaPage extends FacturarOnLineBasePage {
 				    protected void onComponentTag(final ComponentTag tag){
 						super.onComponentTag(tag);
 				        if (ok) {
-				        	tag.put("class", "glyphicon glyphicon-ok text-success");
+				        	tag.put("class", "fa-solid fa-check text-success");
 				        } else {
-				        	tag.put("class", "glyphicon glyphicon-minus text-danger");
+				        	tag.put("class", "fa-solid fa-minus text-danger");
 				        }
 					}
 				};

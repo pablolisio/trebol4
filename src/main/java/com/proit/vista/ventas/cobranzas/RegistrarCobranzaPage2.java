@@ -1,10 +1,6 @@
 package com.proit.vista.ventas.cobranzas;
 
-import java.util.ArrayList;
-import java.util.Date;
-import java.util.Iterator;
-import java.util.List;
-import java.util.Locale;
+import java.util.*;
 
 import org.apache.wicket.ajax.AjaxRequestTarget;
 import org.apache.wicket.ajax.form.AjaxFormComponentUpdatingBehavior;
@@ -27,8 +23,8 @@ import org.apache.wicket.model.PropertyModel;
 import org.apache.wicket.request.mapper.parameter.PageParameters;
 import org.apache.wicket.validation.validator.StringValidator;
 
-import com.googlecode.wicket.jquery.core.Options;
-import com.googlecode.wicket.jquery.ui.form.datepicker.AjaxDatePicker;
+import org.wicketstuff.jquery.core.Options;
+import org.wicketstuff.jquery.ui.form.datepicker.AjaxDatePicker;
 import com.proit.modelo.Banco;
 import com.proit.modelo.ModoPago;
 import com.proit.modelo.ventas.Cliente;
@@ -228,13 +224,18 @@ public class RegistrarCobranzaPage2 extends FacturarOnLineBasePage {
 			private static final long serialVersionUID = 1L;
 
 			@Override
-			public void onClick(AjaxRequestTarget target) {
+			public void onClick(Optional<AjaxRequestTarget> target) {
 				Cobranza cobranza = (Cobranza)RegistrarCobranzaPage2.this.getDefaultModelObject();
 				Cobro cobro = new Cobro();
 				cobro.setModoCobro(ModoPago.CHEQUE);
 				cobro.setCobranza(cobranza);
 				((Cobranza)RegistrarCobranzaPage2.this.getDefaultModelObject()).getListadoCobros().add(cobro);
-				target.add(chequesContainer);
+                if (target.isPresent()) {
+                    // Refresh the target component via AJAX
+                    target.get().add(chequesContainer);
+                } else {
+                    // Standard fallback request behavior (if needed)
+                }
 			}
 		});
 		
@@ -246,13 +247,18 @@ public class RegistrarCobranzaPage2 extends FacturarOnLineBasePage {
 			private static final long serialVersionUID = 1L;
 
 			@Override
-			public void onClick(AjaxRequestTarget target) {
+			public void onClick(Optional<AjaxRequestTarget> target) {
 				Cobranza cobranza = (Cobranza)RegistrarCobranzaPage2.this.getDefaultModelObject();
 				Cobro cobro = new Cobro();
 				cobro.setModoCobro(ModoPago.TRANSFERENCIA);
 				cobro.setCobranza(cobranza);
 				((Cobranza)RegistrarCobranzaPage2.this.getDefaultModelObject()).getListadoCobros().add(cobro);
-				target.add(transferenciasContainer);
+                if (target.isPresent()) {
+                    // Refresh the target component via AJAX
+                    target.get().add(transferenciasContainer);
+                } else {
+                    // Standard fallback request behavior (if needed)
+                }
 			}
 		});
 		
@@ -382,10 +388,15 @@ public class RegistrarCobranzaPage2 extends FacturarOnLineBasePage {
 					private static final long serialVersionUID = 1L;
 					
 					@Override
-					public void onClick(AjaxRequestTarget target) {
+					public void onClick(Optional<AjaxRequestTarget> target) {
 						Cobro cobroSeleccionado = (Cobro) getModelObject();
 						cobroSeleccionado.setBorrado(true);
-						target.add(chequesContainer);
+                        if (target.isPresent()) {
+                            // Refresh the target component via AJAX
+                            target.get().add(chequesContainer);
+                        } else {
+                            // Standard fallback request behavior (if needed)
+                        }
 					}
 				});
 				
@@ -446,10 +457,15 @@ public class RegistrarCobranzaPage2 extends FacturarOnLineBasePage {
 					private static final long serialVersionUID = 1L;
 					
 					@Override
-					public void onClick(AjaxRequestTarget target) {
+					public void onClick(Optional<AjaxRequestTarget> target) {
 						Cobro cobroSeleccionado = (Cobro) getModelObject();
 						cobroSeleccionado.setBorrado(true);
-						target.add(transferenciasContainer);
+                        if (target.isPresent()) {
+                            // Refresh the target component via AJAX
+                            target.get().add(transferenciasContainer);
+                        } else {
+                            // Standard fallback request behavior (if needed)
+                        }
 					}
 				});
 				

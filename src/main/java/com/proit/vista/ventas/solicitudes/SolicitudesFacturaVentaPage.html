@@ -21,10 +21,10 @@
 		
 		<div class="panel panel-default">
 			<div class="panel-heading">
-				<h1 class="panel-title">
-					<img src="images/solicitud-factura-64.png" alt="Solicitudes de Factura"/>
+				<h2 class="panel-title custom-title">
+                    <i class="fa-solid fa-clipboard fa-2xl custom-title-i-color">&nbsp;</i>
 					<span wicket:id="tituloPagina">Solicitudes de Factura Venta</span>					
-				</h1>
+				</h2>
 			</div>
 			<div class="panel-body">
 			
@@ -114,15 +114,15 @@
 							<!-- <td><span wicket:id="facturas">"facturas"</span></td>-->
 							<td><span wicket:id="evento">evento</span></td>
 							<td><span wicket:id="estado">estado</span></td>
-							<td wicket:id="colOKValue" class="text-center"><small><span wicket:id="ok">ok</span></small></td>
+							<td wicket:id="colOKValue" class="text-center"><small><i wicket:id="ok">ok</i></small></td>
 							<td>
-								<a class="btn btn-default btn-xs" wicket:id="verDetalles" href="#"><span class="glyphicon glyphicon-zoom-in"></span></a>
+								<a class="btn btn-default btn-xs" wicket:id="verDetalles" href="#"><i class="fa-solid fa-magnifying-glass-plus"></i></a>
 							</td>
 							<td class="text-center">
-								<a class="btn btn-success btn-xs" wicket:id="editar" href="#"><span class="glyphicon glyphicon-pencil"></span></a>
+								<a class="btn btn-success btn-xs" wicket:id="editar" href="#"><i class="fa-regular fa-pen-to-square"></i></a>
 							</td>
 							<td class="text-center">
-								<a class="btn btn-warning btn-xs" wicket:id="convertirAFacVta" href="#" data-toggle="tooltip" title="Convertir a Factura Venta"><span class="glyphicon glyphicon-compressed"></span><span class="glyphicon glyphicon-share-alt"></span></a>
+								<a class="btn btn-warning btn-xs" wicket:id="convertirAFacVta" href="#" data-toggle="tooltip" title="Convertir a Factura Venta"><i class="fa-solid fa-shuffle"></i></a>
 							</td>
 							</tr>
 						</tbody>

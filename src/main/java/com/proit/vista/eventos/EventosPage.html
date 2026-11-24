@@ -21,10 +21,10 @@
 		
 		<div class="panel panel-default">
 			<div class="panel-heading">
-				<h1 class="panel-title">
-					<img src="images/evento.png" alt="Eventos"/>
+				<h2 class="panel-title custom-title">
+                    <i class="fa-solid fa-calendar-days fa-2xl custom-title-i-color">&nbsp;</i>
 					Eventos
-				</h1>
+				</h2>
 			</div>
 			<div class="panel-body">
 
@@ -75,9 +75,9 @@
 						<table class="table table-bordered table-hover">
 							<thead>
 								<tr>
-									<td style="width: 27%;"><b>Cliente</b></td>
-									<td style="width: 27%;"><b>Evento</b></td>
-									<td style="width: 8%;"><b>Fecha</b></td>
+									<td><b>Cliente</b></td>
+									<td><b>Evento</b></td>
+									<td><b>Fecha</b></td>
 									<td class="text-right"><b>Venta Total sin IVA</b></td>
 									<!-- <td class="text-right"><b>Total Evento con IVA</b></td>-->
 									<td class="text-right"><b>Costo Total sin IVA</b></td>
@@ -98,14 +98,14 @@
 								<td class="text-right"><span wicket:id="costoTotal" data-toggle="tooltip" title="Costo total sin IVA">costoTotal</span></td>
 								<!-- <td class="text-right"><span wicket:id="costoTotalConIVA">costoTotalConIVA</span></td>-->
 								<td class="text-center">
-									<small><span wicket:id="costoFinal" data-toggle="tooltip" title="Costo Final">cerrado</span></small>
+									<small><i wicket:id="costoFinal" data-toggle="tooltip" title="Costo Final">cerrado</i></small>
 								</td>
 								<td class="text-center">
-									<a class="btn btn-warning btn-xs" wicket:id="cerrarAbrirLink" href="#"><small><span wicket:id="cerrado" data-toggle="tooltip" title="Cerrar/Abrir Evento">cerrado</span></small></a>
+									<a class="btn btn-warning btn-xs" wicket:id="cerrarAbrirLink" href="#"><small><i wicket:id="cerrado" data-toggle="tooltip" title="Cerrar/Abrir Evento">cerrado</i></small></a>
 								</td>
-								<td class="text-center"><a class="btn btn-success btn-xs" wicket:id="editar" href="#"><span class="glyphicon glyphicon-pencil"></span></a></td>
+								<td class="text-center"><a class="btn btn-success btn-xs" wicket:id="editar" href="#"><i class="fa-regular fa-pen-to-square"></i></a></td>
 								<td class="text-center">
-								<button wicket:id="botonIntentarEliminar" class="btn btn-danger btn-xs" role="button" data-toggle="modal"><span class="glyphicon glyphicon-trash"></span></button>
+								<button wicket:id="botonIntentarEliminar" class="btn btn-danger btn-xs" role="button" data-toggle="modal"><i class="fa-regular fa-trash-can"></i></button>
 								
 								
 								<div wicket:id="eliminarModal" class="modal fade" tabindex="-1" role="dialog" aria-labelledby="myModalLabel" aria-hidden="true">

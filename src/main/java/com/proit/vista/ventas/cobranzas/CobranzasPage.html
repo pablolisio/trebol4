@@ -21,10 +21,10 @@
 		
 		<div class="panel panel-default">
 			<div class="panel-heading">
-				<h1 class="panel-title">
-					<img src="images/cobranzas-64.png" alt="Cobranzas"/>
+				<h2 class="panel-title custom-title">
+                    <i class="fa-solid fa-dollar-sign fa-2xl custom-title-i-color">&nbsp;</i>
 					Cobranzas
-				</h1>
+				</h2>
 			</div>
 			<div class="panel-body">
 			
@@ -35,7 +35,7 @@
                         
 							<div class="form-group">
 								<label class="col-sm-2 control-label">Fecha</label>
-								<div class="col-sm-10" style="width: 40%;">
+								<div class="col-sm-8">
 									<input type="text" class="form-control input-sm" placeholder="Haga click aqu&iacute;" wicket:id="datepicker" autocomplete="off"></input>
 								</div>
 								<div class="row">
@@ -48,7 +48,7 @@
 							
 							<div class="form-group">
 								<label class="col-sm-2 control-label">Cliente</label>
-								<div class="col-sm-10" style="width: 40%;">
+								<div class="col-sm-8">
 									<input type="text" class="form-control input-sm" placeholder="Ingrese al menos 3 d&iacute;gitos" size="30" wicket:id="clienteSearchAutoComplete" data-toggle="tooltip" title="Utilice la raz&oacute;n social" autocomplete="off"></input>
 								</div>
 								<div class="row">
@@ -60,7 +60,7 @@
 							
 							<div class="form-group">
 								<label class="col-sm-2 control-label">Seleccionar</label>
-								<div class="col-sm-10 checkbox" style="width: 40%;">
+								<div class="col-sm-8 checkbox">
 								<label>
 									<input type="checkbox" wicket:id="checkSoloRetencionesSinValidar"><small>Solo Cobranzas con Retenciones Sin Validar</small>
 								</label>
@@ -84,7 +84,7 @@
 						<table class="table">
 							<thead>
 								<tr>
-									<!-- <td style="width: 40%;"><b>Cliente</b></td>-->
+									<!-- <td><b>Cliente</b></td>-->
 									<td><b>Cliente</b></td>
 									<td><b>Recibo</b></td>
 									<td><b>Fecha</b></td>
@@ -101,13 +101,13 @@
 									<td><span wicket:id="fecha">fecha</span></td>
 									<td><span wicket:id="total" class="text-default"></span></td>
 									<td class="text-center">
-										<a class="btn btn-warning btn-xs" wicket:id="editarRetenciones" href="#"><small><span wicket:id="retencionesValidadas" data-toggle="tooltip" title="Editar Retenciones">si</span></small></a>										
+										<a class="btn btn-warning btn-xs" wicket:id="editarRetenciones" href="#"><small><i wicket:id="retencionesValidadas" data-toggle="tooltip" title="Editar Retenciones">si</i></small></a>
 									</td>
 									<td class="text-center">
-										<a class="btn btn-info btn-xs" wicket:id="verDetalles" href="#"><span class="glyphicon glyphicon-zoom-in"></span></a>
+										<a class="btn btn-info btn-xs" wicket:id="verDetalles" href="#"><i class="fa-solid fa-magnifying-glass-plus"></i></a>
 									</td>
 									<td class="text-center">
-									<button wicket:id="botonIntentarEliminar" class="btn btn-danger btn-xs" role="button" data-toggle="modal"><span class="glyphicon glyphicon-trash"></span><span wicket:id="textoEliminar">textoEliminar</span></button>
+									<button wicket:id="botonIntentarEliminar" class="btn btn-danger btn-xs" role="button" data-toggle="modal"><i class="fa-regular fa-trash-can"></i><span wicket:id="textoEliminar">textoEliminar</span></button>
 									
 									<div wicket:id="eliminarModal" class="modal fade" tabindex="-1" role="dialog" aria-labelledby="myModalLabel" aria-hidden="true">
 									  <div class="modal-dialog">

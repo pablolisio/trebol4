@@ -9,7 +9,7 @@ import org.apache.wicket.markup.html.panel.FeedbackPanel;
 import org.apache.wicket.model.IModel;
 import org.apache.wicket.model.Model;
 import org.apache.wicket.model.PropertyModel;
-import com.googlecode.wicket.jquery.ui.form.autocomplete.AutoCompleteTextField;
+import org.wicketstuff.jquery.ui.form.autocomplete.AutoCompleteTextField;
 import com.proit.modelo.Evento;
 import com.proit.modelo.ventas.FacturaVenta;
 import com.proit.servicios.EventoService;

@@ -18,9 +18,9 @@ import org.apache.wicket.model.PropertyModel;
 import org.apache.wicket.request.mapper.parameter.PageParameters;
 import org.apache.wicket.validation.validator.StringValidator;
 
-import com.googlecode.wicket.jquery.core.Options;
-import com.googlecode.wicket.jquery.ui.form.autocomplete.AutoCompleteTextField;
-import com.googlecode.wicket.jquery.ui.form.datepicker.AjaxDatePicker;
+import org.wicketstuff.jquery.core.Options;
+import org.wicketstuff.jquery.ui.form.autocomplete.AutoCompleteTextField;
+import org.wicketstuff.jquery.ui.form.datepicker.AjaxDatePicker;
 import com.proit.modelo.Evento;
 import com.proit.modelo.ventas.Cliente;
 import com.proit.servicios.EventoService;

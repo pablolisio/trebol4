@@ -21,8 +21,8 @@
 		
 		<div class="panel panel-default">
 			<div class="panel-heading">
-				<h2 class="panel-title">
-					<img src="images/reportes.png" alt="Reportes"/>
+				<h2 class="panel-title custom-title">
+					<i class="fa-solid fa-bookmark fa-2xl custom-title-i-color">&nbsp;</i>
 					Reportes
 					<small>Plan de Cuentas Mensual</small>
 				</h2>
@@ -43,7 +43,7 @@
 					   <select class="form-control" wicket:id="mes"></select>
 					</div>
 					<div class="col-sm-2 col-sm-offset-2">
-					   <button wicket:id="generarExcel" class="btn btn-default btn-sm" role="button" data-toggle="popover" data-placement="right" data-content="Puede demorar algunos minutos. Debe hacer click y esperar a que el reporte se genere sin tocar nada.">Exportar reporte <span class="glyphicon glyphicon-cloud-download"></span></button>
+					   <button wicket:id="generarExcel" class="btn btn-default btn-sm" role="button" data-toggle="popover" data-placement="right" data-content="Puede demorar algunos minutos. Debe hacer click y esperar a que el reporte se genere sin tocar nada.">Exportar reporte <i class="fa-solid fa-download"></i></button>
 					</div>
 				  </div>
 				</form>
@@ -68,7 +68,7 @@
 											<td class="text-left"><span wicket:id="planCuenta" data-toggle="tooltip" title="Plan de Cuentas">plan</span></td>
 											<td class="active text-right"><span wicket:id="total" data-toggle="tooltip" title="Total">total</span></td>
 											<td class="text-center">
-												<a class="btn btn-info btn-xs" wicket:id="verDetalles" href="#" data-toggle="tooltip" title="Ver Detalles"><span class="glyphicon glyphicon-zoom-in"></span></a>
+												<a class="btn btn-info btn-xs" wicket:id="verDetalles" href="#" data-toggle="tooltip" title="Ver Detalles"><i class="fa-solid fa-magnifying-glass-plus"></i></a>
 											</td>
 										</tr>
 										<tr class="active">

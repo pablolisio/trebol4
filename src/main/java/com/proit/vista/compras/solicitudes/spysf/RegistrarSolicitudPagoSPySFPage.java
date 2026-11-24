@@ -1,11 +1,6 @@
 package com.proit.vista.compras.solicitudes.spysf;
 
-import java.util.ArrayList;
-import java.util.Calendar;
-import java.util.Date;
-import java.util.Iterator;
-import java.util.List;
-import java.util.Locale;
+import java.util.*;
 
 import org.apache.log4j.Logger;
 import org.apache.wicket.ajax.AjaxRequestTarget;
@@ -26,9 +21,9 @@ import org.apache.wicket.model.PropertyModel;
 import org.apache.wicket.request.mapper.parameter.PageParameters;
 import org.apache.wicket.validation.validator.StringValidator;
 
-import com.googlecode.wicket.jquery.core.Options;
-import com.googlecode.wicket.jquery.ui.form.autocomplete.AutoCompleteTextField;
-import com.googlecode.wicket.jquery.ui.form.datepicker.AjaxDatePicker;
+import org.wicketstuff.jquery.core.Options;
+import org.wicketstuff.jquery.ui.form.autocomplete.AutoCompleteTextField;
+import org.wicketstuff.jquery.ui.form.datepicker.AjaxDatePicker;
 import com.proit.modelo.ModoPago;
 import com.proit.modelo.compras.CuentaBancaria;
 import com.proit.modelo.compras.EstadoSolicitudPago;
@@ -126,13 +121,18 @@ public class RegistrarSolicitudPagoSPySFPage extends FacturarOnLineBasePage {
 		AjaxFallbackLink<Pago> agregarCheque = new AjaxFallbackLink<Pago>("agregarCheque") {
 			private static final long serialVersionUID = 1L;
 			@Override
-			public void onClick(AjaxRequestTarget target) {
+			public void onClick(Optional<AjaxRequestTarget> target) {
 				SolicitudPago solicitudPago = (SolicitudPago)RegistrarSolicitudPagoSPySFPage.this.getDefaultModelObject();
 				PagoSolicitudPago pagoSolicitudPago = new PagoSolicitudPago();
 				pagoSolicitudPago.setModoPago(ModoPago.CHEQUE);
 				pagoSolicitudPago.setSolicitudPago(solicitudPago);
 				((SolicitudPago)RegistrarSolicitudPagoSPySFPage.this.getDefaultModelObject()).getListadoPagos().add(pagoSolicitudPago);
-				target.add(chequesContainer);
+                if (target.isPresent()) {
+                    // Refresh the target component via AJAX
+                    target.get().add(chequesContainer);
+                } else {
+                    // Standard fallback request behavior (if needed)
+                }
 			}
 		};		
 		addChequesList(chequesContainer);
@@ -422,10 +422,15 @@ public class RegistrarSolicitudPagoSPySFPage extends FacturarOnLineBasePage {
 					private static final long serialVersionUID = 1L;
 					
 					@Override
-					public void onClick(AjaxRequestTarget target) {
+					public void onClick(Optional<AjaxRequestTarget> target) {
 						PagoSolicitudPago pagoSeleccionado = (PagoSolicitudPago) getModelObject();
 						pagoSeleccionado.setBorrado(true);
-						target.add(chequesContainer);
+                        if (target.isPresent()) {
+                            // Refresh the target component via AJAX
+                            target.get().add(chequesContainer);
+                        } else {
+                            // Standard fallback request behavior (if needed)
+                        }
 					}
 				});
 				

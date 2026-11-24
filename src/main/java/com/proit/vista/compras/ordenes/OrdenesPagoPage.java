@@ -29,9 +29,9 @@ import org.apache.wicket.model.IModel;
 import org.apache.wicket.model.Model;
 import org.apache.wicket.request.mapper.parameter.PageParameters;
 
-import com.googlecode.wicket.jquery.core.Options;
-import com.googlecode.wicket.jquery.ui.form.autocomplete.AutoCompleteTextField;
-import com.googlecode.wicket.jquery.ui.form.datepicker.AjaxDatePicker;
+import org.wicketstuff.jquery.core.Options;
+import org.wicketstuff.jquery.ui.form.autocomplete.AutoCompleteTextField;
+import org.wicketstuff.jquery.ui.form.datepicker.AjaxDatePicker;
 import com.proit.modelo.compras.FacturaCompra;
 import com.proit.modelo.compras.FacturaCompraOrdenPago;
 import com.proit.modelo.compras.OrdenPago;
@@ -325,7 +325,7 @@ public class OrdenesPagoPage extends FacturarOnLineBasePage {
 		final AjaxButton filterButton = new AjaxButton("buscar") {
 			private static final long serialVersionUID = 1L;
 			@Override
-			protected void onSubmit(AjaxRequestTarget target, Form<?> form) {
+			protected void onSubmit(AjaxRequestTarget target) {
 				super.onSubmit();
 				actualizarContainer(container, msjFiltrar, target);
 			}

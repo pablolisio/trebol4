@@ -23,15 +23,15 @@
 	        <div class="form-group">
 	            <input wicket:id="password" type="password" placeholder="Clave" class="form-control">
 	        </div>
-	        
-	        <div wicket:id="rememberMeContainer" class="checkbox form-group">
-	            <input wicket:id="rememberMe" type="checkbox">
-	            Acordarse de mi
-	        </div>
-	        
-	        <button type="submit" class="btn btn-lg btn-primary btn-block" data-loading-text="Espere..." >Ingresar</button>
-	        
-	      	<!-- El siguiente modal referencia a un <div> que se encuentra en LoginPage.html -->
+
+        <!--<div wicket:id="rememberMeContainer" class="checkbox form-group">
+            <input wicket:id="rememberMe" type="checkbox">
+            Acordarse de mi
+        </div>--> <!-- sacado en wicket10 por seguridad -->
+
+        <button type="submit" class="btn btn-lg btn-primary btn-block" data-loading-text="Espere..." >Ingresar</button>
+
+          <!-- El siguiente modal referencia a un <div> que se encuentra en LoginPage.html -->
 	        <a href="#" data-toggle="modal" data-target="#olvidoClaveModal"><small><em>Olvidaste tu clave?</em></small></a>
 	        
     </form>

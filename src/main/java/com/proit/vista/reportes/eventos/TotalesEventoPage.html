@@ -23,8 +23,8 @@
 			<div class="panel-heading">
 				<div class="row">
 					<div class="col-md-11">
-						<h2 class="panel-title">
-							<img src="images/reportes.png" alt="Reportes"/>
+						<h2 class="panel-title custom-title">
+							<i class="fa-solid fa-calendar-days fa-2xl custom-title-i-color">&nbsp;</i>
 							Reportes
 							<small>Totales por Evento</small>					
 						</h2>
@@ -58,7 +58,7 @@
 							
                         </form>   
                         <div class="pull-right">
-								<button wicket:id="generarExcel" class="btn btn-default btn-sm" role="button" data-toggle="popover" data-placement="right" data-content="Puede demorar algunos minutos. Debe hacer click y esperar a que el reporte se genere sin tocar nada.">Exportar reporte <span class="glyphicon glyphicon-cloud-download"></span></button>
+								<button wicket:id="generarExcel" class="btn btn-default btn-sm" role="button" data-toggle="popover" data-placement="right" data-content="Puede demorar algunos minutos. Debe hacer click y esperar a que el reporte se genere sin tocar nada.">Exportar reporte <i class="fa-solid fa-download"></i></button>
 						</div>                     
                     </div>
                 </div>
@@ -95,12 +95,12 @@
 								<td class="alert-warning text-right"><span wicket:id="pagadoTotal" data-toggle="tooltip" title="Pagado">pagadoTotal</span></td>
 								<td class="alert-warning text-right"><b><span wicket:id="pendienteTotal" data-toggle="tooltip" title="Saldo Costos">pendienteTotal</span></b></td>
 								<td class="text-center">
-									<a class="btn btn-success btn-xs" wicket:id="verDetallesFacturas" href="#" data-toggle="tooltip" title="Ver Detalles Facturado"><small><span wicket:id="cumplido">cumplido</span></small></a>
+									<a class="btn btn-success btn-xs" wicket:id="verDetallesFacturas" href="#" data-toggle="tooltip" title="Ver Detalles Facturado"><small><i wicket:id="cumplido">cumplido</i></small></a>
 								</td>
 								<td class="text-center">
-									<a class="btn btn-success btn-xs" wicket:id="verDetallesPagos" href="#" data-toggle="tooltip" title="Ver Detalles Pagado"><span class="glyphicon glyphicon-zoom-in"></span></a>
+									<a class="btn btn-success btn-xs" wicket:id="verDetallesPagos" href="#" data-toggle="tooltip" title="Ver Detalles Pagado"><i class="fa-solid fa-magnifying-glass-plus"></i></a>
 								</td>
-								<td class="text-center"><small><span wicket:id="cerrado" data-toggle="tooltip" title="Cerrado">cerrado</span></small></td>
+								<td class="text-center"><small><i wicket:id="cerrado" data-toggle="tooltip" title="Cerrado">cerrado</i></small></td>
 							</tr>	
 							<tr class="active">
 								<td class="text-left"><strong>TOTALES</strong></td>

@@ -13,7 +13,7 @@ import com.proit.wicket.FacturarOnLineAuthenticatedWebApplication;
 
 public class ReportesDuplicadosService implements Serializable {
 	private static final long serialVersionUID = 1L;
-	private static final String IDS_YA_REVISADOS_OPS = "6581,6582,6632,6633,6660,6661,7036,7037,7089,7090,7103,7104,7307,7308"; //Todos ya trabajados
+	private static final String IDS_YA_REVISADOS_OPS = "6581,6582,6632,6633,6660,6661,7036,7037,7089,7090,7103,7104,7307,7308"; //ya trabajados
 	private static final String IDS_YA_REVISADOS_ADIC_SOL_FACT_VTA = "760,761"; //Son de una solicitud de Fact Vta del 06-06-2018
 	private static final String IDS_YA_REVISADOS_DETALLE_SOL_FACT_VTA = "1231,1232"; //Uno de los dos fue borrado en el momento
 	private static final String IDS_YA_REVISADOS_COBRANZAS = "211,212,269,270,488,489"; //211 y 212, una fue eliminada - 269 y 270 son de distinto cliente (lo mismo 488 y 489)

@@ -30,7 +30,7 @@ import org.apache.wicket.model.Model;
 import org.apache.wicket.model.PropertyModel;
 import org.apache.wicket.request.mapper.parameter.PageParameters;
 
-import com.googlecode.wicket.jquery.ui.form.autocomplete.AutoCompleteTextField;
+import org.wicketstuff.jquery.ui.form.autocomplete.AutoCompleteTextField;
 import com.proit.modelo.Rol;
 import com.proit.modelo.Usuario;
 import com.proit.modelo.compras.FacturaSolicitudPago;
@@ -122,7 +122,7 @@ public class SolicitudesPagoPage extends FacturarOnLineBasePage {
 		final AjaxButton filterButton = new AjaxButton("buscar") {
 			private static final long serialVersionUID = 1L;
 			@Override
-			protected void onSubmit(AjaxRequestTarget target, Form<?> form) {
+			protected void onSubmit(AjaxRequestTarget target) {
 				super.onSubmit();
 				actualizarContainer(container, target);
 			}
@@ -321,25 +321,20 @@ public class SolicitudesPagoPage extends FacturarOnLineBasePage {
 				    protected void onComponentTag(final ComponentTag tag){
 				        super.onComponentTag(tag);
 				        if (solicitudPago.isPendiente1()) {
-					        tag.put("class", "progress-bar progress-bar-warning");
+					        tag.put("class", "progress-bar progress-bar-warning progress-3");
 					        tag.put("aria-valuenow", "3");
-					        tag.put("style", "width: 3%");
 				        } else if (solicitudPago.isPendiente2()) {
-					        tag.put("class", "progress-bar progress-bar-warning");
+					        tag.put("class", "progress-bar progress-bar-warning progress-33");
 					        tag.put("aria-valuenow", "33");
-					        tag.put("style", "width: 33%");
 				        } else if (solicitudPago.isPendiente3()) {
-					        tag.put("class", "progress-bar progress-bar-warning");
+					        tag.put("class", "progress-bar progress-bar-warning progress-66");
 					        tag.put("aria-valuenow", "66");
-					        tag.put("style", "width: 66%");
 				        } else if (solicitudPago.isCumplida()) {
-					        tag.put("class", "progress-bar progress-bar-success");
+					        tag.put("class", "progress-bar progress-bar-success progress-100");
 					        tag.put("aria-valuenow", "100");
-					        tag.put("style", "width: 100%");
 				        } else if (solicitudPago.isRechazada()) {
-					        tag.put("class", "progress-bar progress-bar-danger");
+					        tag.put("class", "progress-bar progress-bar-danger progress-100");
 					        tag.put("aria-valuenow", "100");
-					        tag.put("style", "width: 100%");
 				        }
 				    }
 				};

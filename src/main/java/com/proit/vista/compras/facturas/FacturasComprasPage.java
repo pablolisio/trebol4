@@ -29,9 +29,9 @@ import org.apache.wicket.model.IModel;
 import org.apache.wicket.model.Model;
 import org.apache.wicket.request.mapper.parameter.PageParameters;
 
-import com.googlecode.wicket.jquery.core.Options;
-import com.googlecode.wicket.jquery.ui.form.autocomplete.AutoCompleteTextField;
-import com.googlecode.wicket.jquery.ui.form.datepicker.AjaxDatePicker;
+import org.wicketstuff.jquery.core.Options;
+import org.wicketstuff.jquery.ui.form.autocomplete.AutoCompleteTextField;
+import org.wicketstuff.jquery.ui.form.datepicker.AjaxDatePicker;
 import com.proit.modelo.compras.EstadoFacturaCompra;
 import com.proit.modelo.compras.FacturaCompra;
 import com.proit.servicios.compras.FacturaCompraService;
@@ -116,7 +116,7 @@ public class FacturasComprasPage extends FacturarOnLineBasePage {
 		AjaxLink<FacturaCompra> generarExcelLink = new AjaxLink<FacturaCompra>("generarExcel") {			
 			private static final long serialVersionUID = 1L;
 			@Override
-			public void onClick(AjaxRequestTarget target) {
+            public void onClick(AjaxRequestTarget target) {
 				Calendar fecha = null;
 				if (ajaxDatePicker.getModel().getObject() != null){
 					fecha = Calendar.getInstance();
@@ -271,7 +271,7 @@ public class FacturasComprasPage extends FacturarOnLineBasePage {
 			private static final long serialVersionUID = 1L;
 
 			@Override
-			public void onClick(AjaxRequestTarget target) {
+            public void onClick(AjaxRequestTarget target) {
 				ajaxDatePicker.setModelObject(date);
 				target.add(ajaxDatePicker);
 				actualizarContainer(container, msjFiltrar, target);
@@ -285,7 +285,7 @@ public class FacturasComprasPage extends FacturarOnLineBasePage {
 			private static final long serialVersionUID = 1L;
 
 			@Override
-			public void onClick(AjaxRequestTarget target) {
+            public void onClick(AjaxRequestTarget target) {
 				proveedorSearchAutoComplete.setModelObject(null);
 				target.add(proveedorSearchAutoComplete);
 				actualizarContainer(container, msjFiltrar, target);

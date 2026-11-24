@@ -22,7 +22,7 @@ import org.apache.wicket.model.Model;
 import org.apache.wicket.model.PropertyModel;
 import org.apache.wicket.request.mapper.parameter.PageParameters;
 
-import com.googlecode.wicket.jquery.ui.form.autocomplete.AutoCompleteTextField;
+import org.wicketstuff.jquery.ui.form.autocomplete.AutoCompleteTextField;
 import com.proit.modelo.compras.EstadoFacturaCompra;
 import com.proit.modelo.compras.FacturaCompra;
 import com.proit.modelo.compras.OrdenPago;

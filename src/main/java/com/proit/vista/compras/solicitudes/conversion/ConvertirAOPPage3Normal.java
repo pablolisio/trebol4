@@ -2,11 +2,7 @@ package com.proit.vista.compras.solicitudes.conversion;
 
 import java.text.DateFormat;
 import java.text.SimpleDateFormat;
-import java.util.ArrayList;
-import java.util.Calendar;
-import java.util.Iterator;
-import java.util.List;
-import java.util.Locale;
+import java.util.*;
 
 import org.apache.log4j.Logger;
 import org.apache.wicket.ajax.AjaxRequestTarget;
@@ -31,8 +27,8 @@ import org.apache.wicket.model.Model;
 import org.apache.wicket.model.PropertyModel;
 import org.apache.wicket.request.mapper.parameter.PageParameters;
 
-import com.googlecode.wicket.jquery.ui.form.autocomplete.AutoCompleteTextField;
-import com.googlecode.wicket.jquery.ui.form.datepicker.AjaxDatePicker;
+import org.wicketstuff.jquery.ui.form.autocomplete.AutoCompleteTextField;
+import org.wicketstuff.jquery.ui.form.datepicker.AjaxDatePicker;
 import com.proit.modelo.ModoPago;
 import com.proit.modelo.Usuario;
 import com.proit.modelo.compras.CobroAlternativo;
@@ -258,12 +254,17 @@ public class ConvertirAOPPage3Normal extends ConvertirAOPPage3{
 			private static final long serialVersionUID = 1L;
 
 			@Override
-			public void onClick(AjaxRequestTarget target) {
+			public void onClick(Optional<AjaxRequestTarget> target) {
 				Pago pago = new Pago();
 				pago.setModoPago(ModoPago.CHEQUE);
 				pago.setOrdenPago(ordenPago);
 				ordenPago.getListadoPagos().add(pago);
-				target.add(chequesContainer);
+                if (target.isPresent()) {
+                    // Refresh the target component via AJAX
+                    target.get().add(chequesContainer);
+                } else {
+                    // Standard fallback request behavior (if needed)
+                }
 			}
 		});
 		
@@ -274,12 +275,17 @@ public class ConvertirAOPPage3Normal extends ConvertirAOPPage3{
 			private static final long serialVersionUID = 1L;
 
 			@Override
-			public void onClick(AjaxRequestTarget target) {
+			public void onClick(Optional<AjaxRequestTarget> target) {
 				Pago pago = new Pago();
 				pago.setModoPago(ModoPago.TRANSFERENCIA);
 				pago.setOrdenPago(ordenPago);
 				ordenPago.getListadoPagos().add(pago);
-				target.add(transferenciasContainer);
+                if (target.isPresent()) {
+                    // Refresh the target component via AJAX
+                    target.get().add(transferenciasContainer);
+                } else {
+                    // Standard fallback request behavior (if needed)
+                }
 			}
 		});
 		

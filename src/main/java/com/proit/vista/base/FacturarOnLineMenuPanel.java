@@ -6,7 +6,7 @@ import org.apache.wicket.markup.html.WebPage;
 import org.apache.wicket.markup.html.basic.Label;
 import org.apache.wicket.markup.html.link.Link;
 import org.apache.wicket.markup.html.panel.Panel;
-import org.apache.wicket.model.AbstractReadOnlyModel;
+import org.apache.wicket.model.IModel;
 import org.apache.wicket.request.mapper.parameter.PageParameters;
 
 import com.proit.modelo.Usuario;
@@ -263,7 +263,7 @@ public class FacturarOnLineMenuPanel extends Panel{
 	private void setComponentClass(WebMarkupContainer component, final boolean hasToBeActive) {
 		final boolean isLink = (component instanceof Link);
 		
-		AttributeModifier linkClass = new AttributeModifier("class", new AbstractReadOnlyModel<String>() {
+		AttributeModifier linkClass = new AttributeModifier("class", new IModel<String>() {
 
 	        private static final long serialVersionUID= 1L;
 
@@ -302,7 +302,7 @@ public class FacturarOnLineMenuPanel extends Panel{
 			boolean cajaChicaLinkVisible = 				isRolDesarrollador || isRolAdministrador;
 			boolean presupuestoBancoLinkVisible = 		isRolDesarrollador || isRolAdministrador;
 			
-			//boolean eventosLinkVisible = 				true;	//todos pueden
+			//boolean eventosLinkVisible = 				true;	//pueden todos verlo
 			boolean eventosLinkVisible = 				isRolDesarrollador || isRolSolicitanteFacturasVentas;
 			
 			//Gestion Ventas

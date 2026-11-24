@@ -174,7 +174,7 @@ public class ReportePlanCuentasMensualPage extends FacturarOnLineBasePage {
 			}
 		};
 		
-		mesesDataView.afterRender();
+		//mesesDataView.afterRender(); //TODO migracion, volver a poner
 		
 		double totalAnual = ordenPagoService.calculateSumPlanesDeCuentaAnual(añoSeleccionado);
 		String totalAnualStr = Utils.round2Decimals(totalAnual, locale);

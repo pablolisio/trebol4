@@ -15,68 +15,68 @@
                   <a href="#" class="dropdown-toggle" data-toggle="dropdown">GESTION <b class="caret"></b></a>
                   <ul class="dropdown-menu">
                     <li wicket:id="headerGestionCompras" class="text-warning"><b><em>&nbsp GESTION COMPRAS</em></b></li>
-                    <li wicket:id="proveedoresLink"><a href="proveedores"><span class="glyphicon glyphicon-user">&nbsp;</span>Proveedores</a></li>
-                    <li wicket:id="facturasComprasLink"><a href="facturasCompras"><span class="glyphicon glyphicon-list-alt">&nbsp;</span>Facturas Compra</a></li>
-                    <li wicket:id="ordenesPagoLink"><a href="ordenesPago"><span class="glyphicon glyphicon-usd">&nbsp;</span>Ordenes de Pago</a></li>
-                    <li wicket:id="solicitudesPagoLink"><a href="solicitudesPago"><span class="glyphicon glyphicon-file">&nbsp;</span>Solicitudes de Pago</a></li>
-                    <li wicket:id="misSolicitudesPagoLink"><a href="misSolicitudesPago"><span class="glyphicon glyphicon-file">&nbsp;</span>Mis Solicitudes de Pago</a></li>
-                    <li wicket:id="planesCuentaLink"><a href="planesCuenta"><span class="glyphicon glyphicon-bookmark">&nbsp;</span>Plan de Cuentas</a></li>
+                    <li wicket:id="proveedoresLink"><a href="proveedores"><i class="fa-solid fa-people-carry-box"></i>&nbsp;&nbsp;Proveedores</a></li>
+                    <li wicket:id="facturasComprasLink"><a href="facturasCompras"><i class="fa-solid fa-file-invoice"></i>&nbsp;&nbsp;Facturas Compra</a></li>
+                    <li wicket:id="ordenesPagoLink"><a href="ordenesPago"><i class="fa-solid fa-receipt"></i>&nbsp;&nbsp;Ordenes de Pago</a></li>
+                    <li wicket:id="solicitudesPagoLink"><a href="solicitudesPago"><i class="fa-regular fa-clipboard"></i>&nbsp;&nbsp;Solicitudes de Pago</a></li>
+                    <li wicket:id="misSolicitudesPagoLink"><a href="misSolicitudesPago"><i class="fa-regular fa-clipboard"></i>&nbsp;&nbsp;Mis Solicitudes de Pago</a></li>
+                    <li wicket:id="planesCuentaLink"><a href="planesCuenta"><i class="fa-solid fa-bookmark"></i>&nbsp;&nbsp;Plan de Cuentas</a></li>
                     <li wicket:id="divider1" class="divider"></li>
-                    <li wicket:id="cajaChicaLink"><a href="caja-chica"><span class="glyphicon glyphicon-inbox">&nbsp;</span>Caja Chica</a></li>
-                    <li wicket:id="presupuestoBancoLink"><a href="presupuestos-banco"><span class="glyphicon glyphicon-credit-card">&nbsp;</span>Presupuesto Banco</a></li>
+                    <li wicket:id="cajaChicaLink"><a href="caja-chica"><i class="fa-solid fa-piggy-bank"></i>&nbsp;&nbsp;Caja Chica</a></li>
+                    <li wicket:id="presupuestoBancoLink"><a href="presupuestos-banco"><i class="fa-solid fa-building-columns"></i>&nbsp;&nbsp;Presupuesto Banco</a></li>
                     <li wicket:id="dividerEventos" class="divider"></li>
-                    <li wicket:id="eventosLink"><a href="eventos"><span class="text-danger glyphicon glyphicon-calendar">&nbsp;</span><span>EVENTOS</span></a></li>
+                    <li wicket:id="eventosLink"><a href="eventos"><i class="fa-regular fa-calendar-days text-danger"></i>&nbsp;&nbsp;EVENTOS</a></li>
                     <li wicket:id="dividerGestionVentas" class="divider"></li>
                     <li wicket:id="headerGestionVentas" class="text-info"><b><em>&nbsp GESTION VENTAS</em></b></li>
-                    <li wicket:id="clientesLink"><a href="clientes"><span class="glyphicon glyphicon-user">&nbsp;</span>Clientes</a></li>
-                    <li wicket:id="facturasVentasLink"><a href="facturasVentas"><span class="glyphicon glyphicon-list-alt">&nbsp;</span>Facturas Venta</a></li>
-                    <li wicket:id="cobranzasLink"><a href="cobranzas"><span class="glyphicon glyphicon-usd">&nbsp;</span>Cobranzas</a></li>
-                    <li wicket:id="solicitudesFacVtaLink"><a href="solicitudesFacVta"><span class="glyphicon glyphicon-file">&nbsp;</span>Solicitudes Factura Venta</a></li>
-                    <li wicket:id="misSolicitudesFacVtaLink"><a href="misSolicitudesFacVta"><span class="glyphicon glyphicon-file">&nbsp;</span>Mis Solicitudes Factura Venta</a></li>
+                    <li wicket:id="clientesLink"><a href="clientes"><i class="fa-solid fa-user-tie"></i>&nbsp;&nbsp;Clientes</a></li>
+                    <li wicket:id="facturasVentasLink"><a href="facturasVentas"><i class="fa-solid fa-file-invoice"></i>&nbsp;&nbsp;Facturas Venta</a></li>
+                    <li wicket:id="cobranzasLink"><a href="cobranzas"><i class="fa-solid fa-dollar-sign"></i>&nbsp;&nbsp;Cobranzas</a></li>
+                    <li wicket:id="solicitudesFacVtaLink"><a href="solicitudesFacVta"><i class="fa-regular fa-clipboard"></i>&nbsp;&nbsp;Solicitudes Factura Venta</a></li>
+                    <li wicket:id="misSolicitudesFacVtaLink"><a href="misSolicitudesFacVta"><i class="fa-regular fa-clipboard"></i>&nbsp;&nbsp;Mis Solicitudes Factura Venta</a></li>
                   </ul>
                 </li>
                 <li wicket:id="reportesDropDown" class="dropdown">
                   <a href="#" class="dropdown-toggle" data-toggle="dropdown">REPORTES <b class="caret"></b></a>
                   <ul class="dropdown-menu">
                     <li wicket:id="headerReportesCompras" class="text-warning"><b><em>&nbsp REPORTES COMPRAS</em></b></li>
-                    <li wicket:id="subdiarioComprasLink"><a href="subdiarioCompras"><span class="glyphicon glyphicon-stats">&nbsp;</span>Subdiario de Compras</a></li>
-                    <!--<li wicket:id="deudasVsPagosLink"><a href="deudasVsPagos"><span class="glyphicon glyphicon-stats">&nbsp;</span>Deudas Vs Pagos</a></li> -->
-                    <li wicket:id="totalesProveedorLink"><a href="totalesProveedor"><span class="glyphicon glyphicon-stats">&nbsp;</span>Totales por Proveedor</a></li>
-                    <li wicket:id="tarjetasCreditoLink"><a href="tarjetasCredito"><span class="glyphicon glyphicon-stats">&nbsp;</span>Tarjetas de Cr&eacute;dito</a></li>
-                    <li wicket:id="reporteOPsLink"><a href="reporteOPsMensual"><span class="glyphicon glyphicon-stats">&nbsp;</span>Ordenes de Pago Mensual</a></li>
-                    <li wicket:id="reportePlanCuentasLink"><a href="reportePlanCuentasMensual"><span class="glyphicon glyphicon-stats">&nbsp;</span>Plan de Cuentas Mensual</a></li>
-                    <!-- <li wicket:id="detalleCajaChicaLink"><a href="detalle-caja-chica"><span class="glyphicon glyphicon-stats">&nbsp;</span>Detalle Caja Chica</a></li>-->
+                    <li wicket:id="subdiarioComprasLink"><a href="subdiarioCompras"><i class="fa-solid fa-book"></i>&nbsp;&nbsp;Subdiario de Compras</a></li>
+                    <!--<li wicket:id="deudasVsPagosLink"><a href="deudasVsPagos"><i class="fa fa-user"></i>&nbsp;&nbsp;Deudas Vs Pagos</a></li> -->
+                    <li wicket:id="totalesProveedorLink"><a href="totalesProveedor"><i class="fa-solid fa-people-carry-box"></i>&nbsp;&nbsp;Totales por Proveedor</a></li>
+                    <li wicket:id="tarjetasCreditoLink"><a href="tarjetasCredito"><i class="fa-solid fa-credit-card"></i>&nbsp;&nbsp;Tarjetas de Cr&eacute;dito</a></li>
+                    <li wicket:id="reporteOPsLink"><a href="reporteOPsMensual"><i class="fa-solid fa-receipt"></i>&nbsp;&nbsp;Ordenes de Pago Mensual</a></li>
+                    <li wicket:id="reportePlanCuentasLink"><a href="reportePlanCuentasMensual"><i class="fa-solid fa-bookmark"></i>&nbsp;&nbsp;Plan de Cuentas Mensual</a></li>
+                    <!-- <li wicket:id="detalleCajaChicaLink"><a href="detalle-caja-chica"><i class="fa fa-user"></i>&nbsp;&nbsp;Detalle Caja Chica</a></li>-->
                     <li wicket:id="dividerEventos2" class="divider"></li>
-                    <li wicket:id="totalesEventoLink"><a href="totalesEvento"><span class="text-danger glyphicon glyphicon-stats">&nbsp;</span>Totales por Evento</a></li>
+                    <li wicket:id="totalesEventoLink"><a href="totalesEvento"><i class="fa-regular fa-calendar-days text-danger"></i>&nbsp;&nbsp;Totales por Evento</a></li>
                     <li wicket:id="divider2" class="divider"></li>
-                    <li wicket:id="posicionLink"><a href="posicion"><span class="glyphicon glyphicon-stats">&nbsp;</span>Posici&oacute;n</a></li>
+                    <li wicket:id="posicionLink"><a href="posicion"><i class="fa-solid fa-rectangle-list"></i>&nbsp;&nbsp;Posici&oacute;n</a></li>
                     <li wicket:id="dividerReportesVentas" class="divider"></li>
                     <li wicket:id="headerReportesVentas" class="text-info"><b><em>&nbsp REPORTES VENTAS</em></b></li>
-                    <li wicket:id="subdiarioVentasLink"><a href="subdiarioVentas"><span class="glyphicon glyphicon-stats">&nbsp;</span>Subdiario de Ventas</a></li>
-                    <li wicket:id="pendientesFactLink"><a href="pendientesFact"><span class="glyphicon glyphicon-stats">&nbsp;</span>Pendientes de Facturacion</a></li>
-                    <li wicket:id="deudasXClienteLink"><a href="deudasXCliente"><span class="glyphicon glyphicon-stats">&nbsp;</span>Deudas por Cliente</a></li>
-                    <li wicket:id="ventasMensualXClienteLink"><a href="ventasMensualXCliente"><span class="glyphicon glyphicon-stats">&nbsp;</span>Ventas Mensuales por Cliente</a></li>
-                    <li wicket:id="chequesCarteraLink"><a href="chequesCartera"><span class="glyphicon glyphicon-stats">&nbsp;</span>Cheques en Cartera</a></li>
+                    <li wicket:id="subdiarioVentasLink"><a href="subdiarioVentas"><i class="fa-solid fa-book"></i>&nbsp;&nbsp;Subdiario de Ventas</a></li>
+                    <li wicket:id="pendientesFactLink"><a href="pendientesFact"><i class="fa-solid fa-file-circle-exclamation"></i>&nbsp;&nbsp;Pendientes de Facturacion</a></li>
+                    <li wicket:id="deudasXClienteLink"><a href="deudasXCliente"><i class="fa-solid fa-sack-xmark"></i>&nbsp;&nbsp;Deudas por Cliente</a></li>
+                    <li wicket:id="ventasMensualXClienteLink"><a href="ventasMensualXCliente"><i class="fa-solid fa-bag-shopping"></i>&nbsp;&nbsp;Ventas Mensuales por Cliente</a></li>
+                    <li wicket:id="chequesCarteraLink"><a href="chequesCartera"><i class="fa-solid fa-money-check-dollar"></i>&nbsp;&nbsp;Cheques en Cartera</a></li>
                     <li wicket:id="divider3" class="divider"></li>
-                    <li wicket:id="duplicadosLink"><a href="duplicados"><span class="glyphicon glyphicon-stats">&nbsp;</span>Duplicados</a></li>
+                    <li wicket:id="duplicadosLink"><a href="duplicados"><i class="fa-solid fa-copy"></i>&nbsp;&nbsp;Duplicados</a></li>
                   </ul>
                 </li>
                 <li wicket:id="configuracionDropDown" class="dropdown">
                   <a href="#" class="dropdown-toggle" data-toggle="dropdown">Configuraci&oacute;n <b class="caret"></b></a>
                   <ul class="dropdown-menu">
-                    <li wicket:id="editarPerfilLink"><a href="#"><span class="glyphicon glyphicon-wrench">&nbsp;</span>Editar Perfil</a></li>
-                    <li wicket:id="cambiarClaveLink"><a href="cambiarClave"><span class="glyphicon glyphicon-eye-close">&nbsp;</span>Cambiar Clave</a></li>
-                    <li wicket:id="usuariosLink"><a href="usuarios"><span class="glyphicon glyphicon-user">&nbsp;</span>Usuarios</a></li>
+                    <li wicket:id="editarPerfilLink"><a href="#"><i class="fa-regular fa-id-card"></i>&nbsp;&nbsp;Editar Perfil</a></li>
+                    <li wicket:id="cambiarClaveLink"><a href="cambiarClave"><i class="fa-solid fa-key"></i>&nbsp;&nbsp;Cambiar Clave</a></li>
+                    <li wicket:id="usuariosLink"><a href="usuarios"><i class="fa-solid fa-users"></i>&nbsp;&nbsp;Usuarios</a></li>
 					<li wicket:id="dividerConfiguracionAvanzada" class="divider"></li>
                     <li wicket:id="headerConfiguracionAvanzada" class="dropdown-header">Configuraci&oacute;n avanzada</li>
-					<li wicket:id="cargaHorasLink"><a href="cargaHoras"><span class="glyphicon glyphicon-tasks">&nbsp;</span>Carga Horas</a></li>
-					<li wicket:id="configLink"><a href="config"><span class="glyphicon glyphicon-cog">&nbsp;</span>Config</a></li>
-					<li wicket:id="bancosLink"><a href="bancos"><span class="glyphicon glyphicon-tasks">&nbsp;</span>Bancos</a></li>
+					<li wicket:id="cargaHorasLink"><a href="cargaHoras"><i class="fa-regular fa-hourglass-half"></i>&nbsp;&nbsp;Carga Horas</a></li>
+					<li wicket:id="configLink"><a href="config"><i class="fa-solid fa-gear"></i>&nbsp;&nbsp;Config</a></li>
+					<li wicket:id="bancosLink"><a href="bancos"><i class="fa-solid fa-building-columns"></i>&nbsp;&nbsp;Bancos</a></li>
                   </ul>
                 </li>
               </ul>
 			  <ul class="nav navbar-nav navbar-right">
-                <li><a wicket:id="signOutLink" href="#cerrarSesion" title="Cerrar Sesi&oacute;n"><span class="glyphicon glyphicon-off text-warning">&nbsp;</span><small><span wicket:id="usuarioLogueado"></span></small></a></li>
+                <li><a wicket:id="signOutLink" href="#cerrarSesion" title="Cerrar Sesi&oacute;n"><small><span wicket:id="usuarioLogueado"></span></small>&nbsp;&nbsp;<i class="fa-solid fa-arrow-right-from-bracket text-warning"></i></a></li>
 			  </ul>
             </div>
           </div>

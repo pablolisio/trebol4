@@ -21,10 +21,10 @@
 		
 		<div class="panel panel-default">
 			<div class="panel-heading">
-				<h1 class="panel-title">
-					<img src="images/solicitud-64.png" alt="Solicitudes de Pago"/>
+				<h2 class="panel-title custom-title">
+                    <i class="fa-solid fa-clipboard fa-2xl custom-title-i-color">&nbsp;</i>
 					<span wicket:id="tituloPagina">Solicitudes de Pago</span>					
-				</h1>
+				</h2>
 			</div>
 			<div class="panel-body">
 			
@@ -120,10 +120,10 @@
 							<td><span wicket:id="modoPago">modoPago</span></td>
 							<td><span wicket:id="menorFechaPago">menorFechaPago</span></td>
 							<td>
-								<a class="btn btn-default btn-xs" wicket:id="verDetalles" href="#"><span class="glyphicon glyphicon-zoom-in"></span></a>
+								<a class="btn btn-default btn-xs" wicket:id="verDetalles" href="#"><i class="fa-solid fa-magnifying-glass-plus"></i></a>
 							</td>
 							<td wicket:id="colEstadoValue">
-								<div wicket:id="progressContainer" class="progress" data-toggle="tooltip" style="cursor:pointer"> <!-- El title viene por java dinamico-->
+								<div wicket:id="progressContainer" class="progress progress-pointer" data-toggle="tooltip"> <!-- El title viene por java dinamico-->
 								  <div wicket:id="progressBar" role="progressbar"  aria-valuemin="0" aria-valuemax="100"> <!-- Otros atributos vienen por java dinamico-->
 								    <span class="sr-only">80% Complete (danger)</span>
 								  </div>

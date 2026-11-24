@@ -21,9 +21,9 @@
 		
 		<div class="panel panel-default">
 			<div class="panel-heading">
-			<a href="detalle-caja-chica" role="button" class="btn btn-info pull-right">Ver Detalle Caja Chica <span class="glyphicon glyphicon-share-alt"></span></a>
-				<h2 class="panel-title">
-					<img src="images/caja-chica-64.png" alt="Caja Chica"/>
+			<a href="detalle-caja-chica" role="button" class="btn btn-info pull-right">Ver Detalle Caja Chica <i class="fa-solid fa-arrow-up-right-from-square"></i></a>
+				<h2 class="panel-title custom-title">
+                    <i class="fa-solid fa-piggy-bank custom-title-i-color"></i>
 					Caja Chica			
 					<small>Carga de datos</small>		
 				</h2>
@@ -53,7 +53,7 @@
 								<td class="col-xs-2"><b>Monto</b></td>
 								<td class="col-xs-2"><b>Solicitante</b></td>
 								<td class="text-center"><b>Quitar fila</b></td>
-								<td><a href="#" type="submit" class="btn btn-default btn-xs pull-right" data-toggle="tooltip" title="Agrega una fila nueva en la tabla." wicket:id="agregar"> <span class="glyphicon glyphicon-plus"></span> Agregar Fila</a></td>
+								<td><a href="#" type="submit" class="btn btn-default btn-xs pull-right" data-toggle="tooltip" title="Agrega una fila nueva en la tabla." wicket:id="agregar"> <i class="fa-solid fa-plus"></i> Agregar Fila</a></td>
 							</tr>
 						</thead>
 						<tbody>
@@ -65,7 +65,7 @@
 								<input type="text" class="form-control" placeholder="Detalle" wicket:id="detalle" autocomplete="off">
 							</td>
 							<td>
-								<div class="input-group"><span class="input-group-addon">$</span><input type="text" class="form-control" placeholder="Monto" wicket:id="monto" autocomplete="off" onClick="this.select()"></div>
+								<div class="input-group"><span class="input-group-addon">$</span><input type="text" class="form-control select-on-click" placeholder="Monto" wicket:id="monto" autocomplete="off"></div>
 							</td>
 							<td>
 								<select class="form-control" wicket:id="solicitante">
@@ -74,7 +74,7 @@
 								</select>
 							</td>
 							<td class="text-center">
-							<a href="#" type="submit" class="btn btn-danger btn-xs" role="button" wicket:id="eliminar"><span class="glyphicon glyphicon-trash"></span></a>
+							<a href="#" type="submit" class="btn btn-danger btn-xs" role="button" wicket:id="eliminar"><i class="fa-regular fa-trash-can"></i></a>
 							</td>
 							</tr>
 						</tbody>

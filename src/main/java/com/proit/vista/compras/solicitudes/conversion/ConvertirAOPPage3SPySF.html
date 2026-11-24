@@ -23,14 +23,14 @@
 			  	<div class="panel-body">
 			  		<div class="form-group">
 					    <label class="col-sm-3 control-label">Proveedor<small data-toggle="tooltip" title="Campo obligatorio">&nbsp;*</small></label>
-						    <div class="col-sm-10" style="width: 30%;">
+						    <div class="col-sm-3">
 					    		<span wicket:id="proveedor" class="help-block pull-left">Sin Proveedor</span>
 							</div>							
 					 </div>
 			  		<div class="form-group">
 					    <label class="col-sm-3 control-label">Importe Final<small data-toggle="tooltip" title="Campo obligatorio">&nbsp;*</small></label>
-						    <div class="col-sm-10" style="width: 30%;">
-					    		<div class="input-group"><span class="input-group-addon">$</span><input type="text" class="form-control text-right" placeholder="Importe Final" wicket:id="importeFinal" autocomplete="off" onClick="this.select()"></div>
+						    <div class="col-sm-3">
+					    		<div class="input-group"><span class="input-group-addon">$</span><input type="text" class="form-control text-right select-on-click" placeholder="Importe Final" wicket:id="importeFinal" autocomplete="off"></div>
 							</div>
 					 </div>
 			  	
@@ -50,15 +50,15 @@
 						  <small class="pull-right"><em><u>Nota</u>: En importes indicar decimales con coma.</em></small>
 		                  <div class="form-group">
 						    	<p class="col-sm-3 control-label">Importe<small data-toggle="tooltip" title="Campo obligatorio">&nbsp;*</small></p>
-							    <div class="col-sm-10" style="width: 30%;">
-						    		<div class="input-group"><span class="input-group-addon">$</span><input type="text" class="form-control text-right" placeholder="Importe Efectivo" wicket:id="importeEfectivo" autocomplete="off" onClick="this.select()"></div>
+							    <div class="col-sm-3">
+						    		<div class="input-group"><span class="input-group-addon">$</span><input type="text" class="form-control text-right select-on-click" placeholder="Importe Efectivo" wicket:id="importeEfectivo" autocomplete="off"></div>
 								</div>
 						  </div>
 					  </div>
 					  
 					  <div wicket:id="seccionCheques">
 						  <div class="page-header">
-						  	<h4>Cheques <a href="#" type="submit" class="btn btn-default btn-xs pull-right" data-toggle="tooltip" title="Agrega una fila nueva en la lista de cheques" wicket:id="agregarCheque"> <span class="glyphicon glyphicon-plus"></span> Agregar Cheque</a></h4>
+						  	<h4>Cheques <a href="#" type="submit" class="btn btn-default btn-xs pull-right" data-toggle="tooltip" title="Agrega una fila nueva en la lista de cheques" wicket:id="agregarCheque"> <i class="fa-solid fa-plus"></i> Agregar Cheque</a></h4>
 						  </div>
 						  <div wicket:id="chequesContainer">
 						  	  <small><em><u>Nota</u>: En importes indicar decimales con coma.</em></small>
@@ -89,11 +89,11 @@
 										<td>
 											<div class="input-group">
 												<span class="input-group-addon">$</span>
-												 <input type="text" class="form-control text-right" placeholder="Importe Cheque" wicket:id="importeCheque" autocomplete="off" onClick="this.select()">								
+												 <input type="text" class="form-control text-right select-on-click" placeholder="Importe Cheque" wicket:id="importeCheque" autocomplete="off">
 											</div>
 										</td>
 										<td class="text-center">
-											<a href="#" type="submit" class="btn btn-danger btn-xs" role="button" wicket:id="eliminar"><span class="glyphicon glyphicon-trash"></span></a>
+											<a href="#" type="submit" class="btn btn-danger btn-xs" role="button" wicket:id="eliminar"><i class="fa-regular fa-trash-can"></i></a>
 										</td>
 									</tr>
 								</tbody>
@@ -108,20 +108,20 @@
 						  <small class="pull-right"><em><u>Nota</u>: En importes indicar decimales con coma.</em></small>
 		                  <div class="form-group">
 						    	<p class="col-sm-3 control-label">Importe<small data-toggle="tooltip" title="Campo obligatorio">&nbsp;*</small></p>
-							    <div class="col-sm-10" style="width: 30%;">
-						    		<div class="input-group"><span class="input-group-addon">$</span><input type="text" class="form-control text-right" placeholder="Importe Transferencia" wicket:id="importeTransferenciaSinProv" autocomplete="off" onClick="this.select()"></div>
+							    <div class="col-sm-3">
+						    		<div class="input-group"><span class="input-group-addon">$</span><input type="text" class="form-control text-right select-on-click" placeholder="Importe Transferencia" wicket:id="importeTransferenciaSinProv" autocomplete="off"></div>
 								</div>
 						  </div>
 						  <div class="form-group">
 						  		<p class="col-sm-3 control-label">CUIT / CUIL<small data-toggle="tooltip" title="Campo obligatorio">&nbsp;*</small></p>
-							    <div class="col-sm-10" style="width: 30%;">
+							    <div class="col-sm-3">
 							      <input type="text" class="form-control" placeholder="CUIT / CUIL" wicket:id="cuitCuil" autocomplete="off">
 							    </div>
 							    <small><span id="helpBlock" class="help-block">Ejemplo Formato: 23-12345678-1</span></small>
 						  </div>
 						  <div class="form-group">
 						  		<p class="col-sm-3 control-label">CBU<small data-toggle="tooltip" title="Campo obligatorio">&nbsp;*</small></p>
-							    <div class="col-sm-10" style="width: 30%;">
+							    <div class="col-sm-4">
 						      		<input type="text" class="form-control" placeholder="CBU" wicket:id="cbu" autocomplete="off">
 						    	</div>
 						  </div>
@@ -140,7 +140,7 @@
 			  	<div class="panel-body">
 	                 <div class="form-group">
 					    	<label class="col-sm-3 control-label">Fecha OP<small data-toggle="tooltip" title="Campo obligatorio">&nbsp;*</small></label>
-					    	<div class="col-sm-10" style="width: 40%;">
+					    	<div class="col-sm-8">
 								<input type="text" class="form-control" placeholder="Haga click aqu&iacute;" wicket:id="datepicker"></input>
 							</div>
 							<div class="row">
@@ -151,13 +151,13 @@
 					  </div>
 					  <div class="form-group">
 					    	<label class="col-sm-3 control-label">Evento<small data-toggle="tooltip" title="Campo obligatorio">&nbsp;*</small></label>
-					    	<div class="col-sm-10" style="width: 40%;">
+					    	<div class="col-sm-8">
 								<input type="text" class="form-control" placeholder="Ingrese al menos 3 d&iacute;gitos" size="30" wicket:id="eventoSearchAutoComplete" data-toggle="tooltip" title="Utilice el nombre del evento o cliente"></input>
 							</div>
 					  </div>
 					  <div class="form-group">
 					    	<label class="col-sm-3 control-label">Plan de Cuenta<small data-toggle="tooltip" title="Campo obligatorio">&nbsp;*</small></label>
-					    	<div class="col-sm-10" style="width: 40%;">
+					    	<div class="col-sm-8">
 								<select class="form-control" wicket:id="planCuenta">
 								  <option>Honorario</option>
 								  <option>Flete</option>
@@ -166,19 +166,19 @@
 					  </div>
 					  <div class="form-group">
 					    	<label class="col-sm-3 control-label">Concepto</label>
-					    	<div class="col-sm-10" style="width: 40%;">
+					    	<div class="col-sm-8">
 								<input type="text" class="form-control" placeholder="Concepto" wicket:id="concepto" autocomplete="off">
 							</div>
 					  </div>
 					  <div class="form-group">
 					  	<label class="col-sm-3 control-label">Observaciones</label>
-					  	<div class="col-sm-10" style="width: 40%;">
+					  	<div class="col-sm-8">
 							<textarea class="form-control" rows="3" placeholder="Observaciones" wicket:id="observaciones" autocomplete="off"></textarea>
 						</div>
 					  </div>
 					  <div class="form-group">
 					    	<label class="col-sm-3 control-label">Solicitado Por:<small data-toggle="tooltip" title="Campo obligatorio">&nbsp;*</small></label>
-					    	<div class="col-sm-10" style="width: 40%;">
+					    	<div class="col-sm-8">
 								<select class="form-control" wicket:id="solicitante">
 								  <option>Angel</option>
 								  <option>Angela</option>
@@ -192,7 +192,7 @@
 			  
 			  <div class="col-md-5 col-md-offset-9">
 			  	<a href="solicitudesPago" class="btn btn-default btn-sm">Cancelar</a>
-			  	<button type="submit" class="btn btn-success">Convertir a OP <span class="glyphicon glyphicon-thumbs-up"></span></button>
+			  	<button type="submit" class="btn btn-success">Convertir a OP <i class="fa-regular fa-thumbs-up"></i></button>
 			  </div>
 		</form>
 

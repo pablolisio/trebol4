@@ -21,10 +21,10 @@
 		
 		<div class="panel panel-default">
 			<div class="panel-heading">
-				<h1 class="panel-title">
-					<img src="images/bank.png" alt="Bancos"/>
-					Bancos
-				</h1>
+				<h2 class="panel-title custom-title">
+                    <i class="fa-solid fa-building-columns fa-2xl custom-title-i-color">&nbsp;</i>
+                    Bancos
+                </h2>
 			</div>
 			<div class="panel-body">
 
@@ -48,11 +48,11 @@
 							<tr wicket:id="listaBancos">
 							<td><span wicket:id="nombre">nombre</span></td>
 							<td class="text-center">
-								<a class="btn btn-default btn-xs" wicket:id="actualLink" href="#"><small><span wicket:id="actual" data-toggle="tooltip" title="Seleccionar banco por defecto">actual</span></small></a>
+								<a class="btn btn-default btn-xs" wicket:id="actualLink" href="#"><i wicket:id="actual" data-toggle="tooltip" title="Seleccionar banco por defecto">actual</i></a>
 							</td>
-							<td class="text-center"><a class="btn btn-success btn-xs" wicket:id="editar" href="#"><span class="glyphicon glyphicon-pencil"></span></a></td>
+							<td class="text-center"><a class="btn btn-success btn-xs" wicket:id="editar" href="#"><i class="fa-regular fa-pen-to-square"></i></a></td>
 							<td class="text-center">
-							<button wicket:id="botonIntentarEliminar" class="btn btn-danger btn-xs" role="button" data-toggle="modal"><span class="glyphicon glyphicon-trash"></span></button>
+							<button wicket:id="botonIntentarEliminar" class="btn btn-danger btn-xs" role="button" data-toggle="modal"><i class="fa-regular fa-trash-can"></i></button>
 							
 							
 							<div wicket:id="eliminarModal" class="modal fade" tabindex="-1" role="dialog" aria-labelledby="myModalLabel" aria-hidden="true">

@@ -161,4 +161,40 @@ public class FacturarOnLineBasePage extends WebPage {
 		return download;
 	}
 
+    /*@Override
+    public void renderHead(IHeaderResponse response) {
+        super.renderHead(response);
+
+        response.render(CssHeaderItem.forReference(
+                new ContextRelativeResourceReference("css/bootstrap.css", false)
+        ));
+        response.render(CssHeaderItem.forUrl(
+                "https://use.fontawesome.com/releases/v5.2.0/css/all.css"
+        ));
+        response.render(CssHeaderItem.forReference(
+                new ContextRelativeResourceReference("css/carousel.css", false)
+        ));
+        response.render(CssHeaderItem.forReference(
+                new ContextRelativeResourceReference("css/jquery-ui-1.10.3.custom.css", false)
+        ));
+        response.render(CssHeaderItem.forReference(
+                new ContextRelativeResourceReference("css/impec.css", false)
+        ));
+        response.render(CssHeaderItem.forReference(
+                new ContextRelativeResourceReference("js/jquery.js", false)
+        ));
+        response.render(CssHeaderItem.forReference(
+                new ContextRelativeResourceReference("js/jquery-ui-1.10.3.custom.js", false)
+        ));
+        response.render(CssHeaderItem.forReference(
+                new ContextRelativeResourceReference("js/bootstrap-custom.js", false)
+        ));
+        response.render(CssHeaderItem.forReference(
+                new ContextRelativeResourceReference("js/holder.js", false)
+        ));
+        response.render(CssHeaderItem.forReference(
+                new ContextRelativeResourceReference("js/facturaronline.js", false)
+        ));
+    }*/
+
 }

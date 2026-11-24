@@ -660,9 +660,9 @@ public class OrdenPagoService extends GenericService<OrdenPago> implements Seria
 					"group by oid,proveedor " +
 					"order by o.id " +
 				") q2 ON q1.oid = q2.oid " +
-				"where 1=1" +
-				(mesStr!=null?"and mes = '" + mesStr + "' " : "") +
-				(añoStr!=null?"and anio = '" + añoStr + "' " : "") +
+				"where 1=1 " +
+				(mesStr!=null?" and mes = '" + mesStr + "' " : "") +
+				(añoStr!=null?" and anio = '" + añoStr + "' " : "") +
 				"group by proveedor " +
 				"order by proveedor " +
 				( returnCount ? "" : " LIMIT " + limit ) +

@@ -5,8 +5,7 @@ import java.util.List;
 
 import org.apache.wicket.model.IModel;
 import org.apache.wicket.util.string.Strings;
-
-import com.googlecode.wicket.jquery.ui.form.autocomplete.AutoCompleteTextField;
+import org.wicketstuff.jquery.ui.form.autocomplete.AutoCompleteTextField;
 
 /**
  * Creada para ser utilizada en cualquier SearchAutocompleteTextField

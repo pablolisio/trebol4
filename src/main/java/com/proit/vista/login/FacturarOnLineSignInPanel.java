@@ -1,10 +1,10 @@
 package com.proit.vista.login;
 
-import org.apache.wicket.authroles.authentication.panel.SignInPanel;
+import org.apache.wicket.authroles.authentication.panel.UsernamePasswordPanel;
 
 import com.proit.vista.base.FacturarOnLinePage;
 
-public class FacturarOnLineSignInPanel extends SignInPanel {
+public class FacturarOnLineSignInPanel extends UsernamePasswordPanel {
 
 	private static final long serialVersionUID = 1L;
 

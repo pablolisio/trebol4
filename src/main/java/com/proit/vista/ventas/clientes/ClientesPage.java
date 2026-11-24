@@ -89,7 +89,7 @@ public class ClientesPage extends FacturarOnLineBasePage {
 		final AjaxButton filterButton = new AjaxButton("buscar") {
 			private static final long serialVersionUID = 1L;
 			@Override
-			protected void onSubmit(AjaxRequestTarget target, Form<?> form) {
+			protected void onSubmit(AjaxRequestTarget target) {
 				super.onSubmit();
 				container.setVisible(true);//Una vez utilizado el filtro lo empiezo a mostrar siempre el listado
 				msjFiltrar.setVisible(false);//Una vez utilizado el filtro no lo muestro mas al msj

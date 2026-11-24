@@ -16,13 +16,13 @@
 		
 		<div class="panel panel-default">
 			<div class="panel-heading">
-				<h2 class="panel-title">
-					<img src="images/ordenesPago-64.png" alt="OrdenesPago"/>
+				<h2 class="panel-title custom-title">
+                    <i class="fa-solid fa-receipt fa-2xl custom-title-i-color">&nbsp;</i>
 					Ordenes de Pago
 					<small><span>Detalle</span></small>
 				</h2>
 			</div>
-			<div class="panel-body" style="width: 70%;">
+			<div class="panel-body">
 				  
 				    <div wicket:id="ordenPagoEliminadaContainer" class="alertNotificaciones alert-danger">
 					  <p class="text-center">
@@ -139,7 +139,7 @@
 						<td>
 							<div wicket:id="solicitudPagoContainer">
 						  	  <span wicket:id="detalleSolicitudPago" class="text-default"></span>
-						  	  <small><a href="#" wicket:id="linkSolicitudPago">Ver m&aacute;s <span class="glyphicon glyphicon-share-alt"></span></a></small>
+						  	  <small><a href="#" wicket:id="linkSolicitudPago">Ver m&aacute;s <i class="fa-solid fa-arrow-up-right-from-square"></i></a></small>
 						  	</div>
 						  	<em><small><span wicket:id="sinSolicitudPago" class="text-muted">sinSolicitudPago</span></small></em>
 						</td>
@@ -149,7 +149,7 @@
 				  <div class="pull-right">
 				  	<button wicket:id="crearFactura" class="btn btn-danger btn-sm" role="button" data-toggle="modal">Crear Factura correspondiente</button>
 				  	<button wicket:id="crearOP" class="btn btn-danger btn-sm" role="button" data-toggle="modal">Crear OP por el faltante de pago</button>
-				  	<button wicket:id="generarExcel" class="btn btn-primary btn-sm" role="button" data-toggle="modal">Generar Excel <span class="glyphicon glyphicon-cloud-download"></span></button>
+				  	<button wicket:id="generarExcel" class="btn btn-primary btn-sm" role="button" data-toggle="modal">Generar Excel <i class="fa-solid fa-download"></i></button>
 					<a href="ordenesPago" class="btn btn-info btn-sm">Volver</a>
 				  </div>		
 					

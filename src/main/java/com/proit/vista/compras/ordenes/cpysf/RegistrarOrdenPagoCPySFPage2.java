@@ -1,10 +1,6 @@
 package com.proit.vista.compras.ordenes.cpysf;
 
-import java.util.ArrayList;
-import java.util.Date;
-import java.util.Iterator;
-import java.util.List;
-import java.util.Locale;
+import java.util.*;
 
 import org.apache.wicket.ajax.AjaxRequestTarget;
 import org.apache.wicket.ajax.form.AjaxFormComponentUpdatingBehavior;
@@ -26,8 +22,8 @@ import org.apache.wicket.model.PropertyModel;
 import org.apache.wicket.request.mapper.parameter.PageParameters;
 import org.apache.wicket.validation.validator.StringValidator;
 
-import com.googlecode.wicket.jquery.core.Options;
-import com.googlecode.wicket.jquery.ui.form.datepicker.AjaxDatePicker;
+import org.wicketstuff.jquery.core.Options;
+import org.wicketstuff.jquery.ui.form.datepicker.AjaxDatePicker;
 import com.proit.modelo.Banco;
 import com.proit.modelo.ModoPago;
 import com.proit.modelo.compras.CobroAlternativo;
@@ -258,13 +254,18 @@ public class RegistrarOrdenPagoCPySFPage2 extends FacturarOnLineBasePage {
 			private static final long serialVersionUID = 1L;
 
 			@Override
-			public void onClick(AjaxRequestTarget target) {
+			public void onClick(Optional<AjaxRequestTarget> target) {
 				OrdenPago ordenPago = (OrdenPago)RegistrarOrdenPagoCPySFPage2.this.getDefaultModelObject();
 				Pago pago = new Pago();
 				pago.setModoPago(ModoPago.CHEQUE);
 				pago.setOrdenPago(ordenPago);
 				((OrdenPago)RegistrarOrdenPagoCPySFPage2.this.getDefaultModelObject()).getListadoPagos().add(pago);
-				target.add(chequesContainer);
+                if (target.isPresent()) {
+                    // Refresh the target component via AJAX
+                    target.get().add(chequesContainer);
+                } else {
+                    // Standard fallback request behavior (if needed)
+                }
 			}
 		});
 		
@@ -275,13 +276,18 @@ public class RegistrarOrdenPagoCPySFPage2 extends FacturarOnLineBasePage {
 			private static final long serialVersionUID = 1L;
 
 			@Override
-			public void onClick(AjaxRequestTarget target) {
+			public void onClick(Optional<AjaxRequestTarget> target) {
 				OrdenPago ordenPago = (OrdenPago)RegistrarOrdenPagoCPySFPage2.this.getDefaultModelObject();
 				Pago pago = new Pago();
 				pago.setModoPago(ModoPago.TRANSFERENCIA);
 				pago.setOrdenPago(ordenPago);
 				((OrdenPago)RegistrarOrdenPagoCPySFPage2.this.getDefaultModelObject()).getListadoPagos().add(pago);
-				target.add(transferenciasContainer);
+                if (target.isPresent()) {
+                    // Refresh the target component via AJAX
+                    target.get().add(transferenciasContainer);
+                } else {
+                    // Standard fallback request behavior (if needed)
+                }
 			}
 		});
 
@@ -376,10 +382,15 @@ public class RegistrarOrdenPagoCPySFPage2 extends FacturarOnLineBasePage {
 					private static final long serialVersionUID = 1L;
 
 					@Override
-					public void onClick(AjaxRequestTarget target) {
+					public void onClick(Optional<AjaxRequestTarget> target) {
 						Pago pagoSeleccionado = (Pago) getModelObject();
 						pagoSeleccionado.setBorrado(true);
-						target.add(chequesContainer);
+                        if (target.isPresent()) {
+                            // Refresh the target component via AJAX
+                            target.get().add(chequesContainer);
+                        } else {
+                            // Standard fallback request behavior (if needed)
+                        }
 					}
 				});
 
@@ -436,10 +447,15 @@ public class RegistrarOrdenPagoCPySFPage2 extends FacturarOnLineBasePage {
 					private static final long serialVersionUID = 1L;
 					
 					@Override
-					public void onClick(AjaxRequestTarget target) {
+					public void onClick(Optional<AjaxRequestTarget> target) {
 						Pago pagoSeleccionado = (Pago) getModelObject();
 						pagoSeleccionado.setBorrado(true);
-						target.add(transferenciasContainer);
+                        if (target.isPresent()) {
+                            // Refresh the target component via AJAX
+                            target.get().add(transferenciasContainer);
+                        } else {
+                            // Standard fallback request behavior (if needed)
+                        }
 					}
 				});
 				

@@ -1,13 +1,21 @@
 package com.proit.wicket;
 
+import de.agilecoders.wicket.webjars.WicketWebjars;
 import org.apache.wicket.Component;
 import org.apache.wicket.RestartResponseException;
 import org.apache.wicket.RuntimeConfigurationType;
 import org.apache.wicket.authroles.authentication.AbstractAuthenticatedWebSession;
 import org.apache.wicket.authroles.authentication.AuthenticatedWebApplication;
+import org.apache.wicket.markup.head.CssHeaderItem;
+import org.apache.wicket.markup.head.IHeaderResponse;
+import org.apache.wicket.markup.head.JavaScriptHeaderItem;
+import org.apache.wicket.csp.CSPDirective;
+import org.apache.wicket.markup.head.JavaScriptUrlReferenceHeaderItem;
+import org.apache.wicket.markup.html.CrossOrigin;
 import org.apache.wicket.markup.html.WebPage;
-import org.apache.wicket.request.cycle.AbstractRequestCycleListener;
+import org.apache.wicket.request.cycle.IRequestCycleListener;
 import org.apache.wicket.request.cycle.RequestCycle;
+import org.apache.wicket.request.resource.ContextRelativeResourceReference;
 import org.apache.wicket.settings.ExceptionSettings;
 import org.hibernate.Session;
 
@@ -175,8 +183,8 @@ public class FacturarOnLineAuthenticatedWebApplication extends AuthenticatedWebA
 		mountPage("ventasMensualXCliente", VentasPorClientePage.class);
 		
 		HibernateUtil.configureSessionFactory();
-		
-		AbstractRequestCycleListener abstractRequestCycleListener = new AbstractRequestCycleListener() {
+
+        IRequestCycleListener abstractRequestCycleListener = new IRequestCycleListener() {
 			@Override
 			public void onBeginRequest(RequestCycle cycle) {
 				getHibernateSession().beginTransaction();
@@ -207,7 +215,93 @@ public class FacturarOnLineAuthenticatedWebApplication extends AuthenticatedWebA
 		this.getRequestCycleSettings().setResponseRequestEncoding("UTF-8");
 		
 		verificarModoDeployment();
+
+        initCSSAndJSLibraries();
 	}
+
+    private void initCSSAndJSLibraries() {
+        // 1. Activar el soporte para WebJars si usas librerías externas empacadas en Maven
+        WicketWebjars.install(this);
+
+        // 2. Crear las referencias a tus archivos CSS / JS globales
+        // Pueden estar en tu src/main/resources junto a la clase MyApp, o ser externos/WebJars
+        //ResourceReference miGlobalCss = new CssResourceReference(FacturarOnLineAuthenticatedWebApplication.class, "css/global.css");
+        //ResourceReference miGlobalJs = new JavaScriptResourceReference(FacturarOnLineAuthenticatedWebApplication.class, "js/main.js");
+
+        // 3. Registrar un Listener que los inyecte automáticamente en el Header de CUALQUIER página
+        getHeaderContributorListeners().add(response -> {
+            // Inyecta FontAwesome (Si usas wicket-bootstrap con FontAwesome 7 por ejemplo)
+            //response.render(CssHeaderItem.forReference(FontAwesome7CssReference.instance()));
+
+            /*response.render(CssHeaderItem.forUrl(
+                    "https://use.fontawesome.com/releases/v5.2.0/css/all.css"
+            ));*/
+            /*response.render(JavaScriptHeaderItem.forUrl(
+                    "https://kit.fontawesome.com/2ce2c82f14.js"
+            ));*/
+            /*JavaScriptUrlReferenceHeaderItem fontAwesomeKit =
+                    JavaScriptHeaderItem.forUrl("https://kit.fontawesome.com/2ce2c82f14.js");
+            fontAwesomeKit.setCrossOrigin(CrossOrigin.ANONYMOUS);
+            response.render(fontAwesomeKit);*/
+
+            /*response.render(CssHeaderItem.forUrl(
+                    "https://ka-f.fontawesome.com/releases/v7.3.1/css/free.min.css?token=2ce2c82f14"
+            ));*/
+            //Fontawesome
+            response.render(CssHeaderItem.forUrl(
+                    "fontawesome-free-7.3.1-web/css/fontawesome.css"
+            ));
+            response.render(CssHeaderItem.forUrl(
+                    "fontawesome-free-7.3.1-web/css/solid.css"
+            ));
+            response.render(CssHeaderItem.forUrl(
+                    "fontawesome-free-7.3.1-web/css/regular.css"
+            ));
+            response.render(CssHeaderItem.forUrl(
+                    "fontawesome-free-7.3.1-web/css/brands.css"
+            ));
+
+
+            // Inyecta tus CSS y JS globales
+            renderCSS(response, "css/bootstrap.css");
+            renderCSS(response, "css/carousel.css");
+            //renderCSS(response, "css/jquery-ui-1.10.3.custom.css");
+            response.render(
+                    CssHeaderItem.forUrl("css/jquery-ui-1.10.3.custom.css")
+            );
+            renderCSS(response, "css/trebol4.css");
+
+            renderJS(response, "js/html5shiv.js");
+            renderJS(response, "js/respond.js");
+            renderJS(response, "js/jquery.js");
+            renderJS(response, "js/bootstrap.js");
+            renderJS(response, "js/holder.js");
+            renderJS(response, "js/facturaronline.js");
+            renderJS(response, "js/jquery-ui-1.10.3.custom.js");
+            renderJS(response, "js/overlay.js");
+        });
+
+        //Para permitir que fontawesome funcione bien
+        getCspSettings().blocking()
+                .add(CSPDirective.FONT_SRC,
+                        "https://use.fontawesome.com");
+
+        // Para que no bloquee por CORS las librerias de Fontawesome
+        /*getCspSettings().blocking()
+                .add(CSPDirective.SCRIPT_SRC, "https://kit.fontawesome.com", "https://ka-f.fontawesome.com")
+                .add(CSPDirective.CONNECT_SRC, "https://ka-f.fontawesome.com")
+                .add(CSPDirective.FONT_SRC, "https://ka-f.fontawesome.com")
+                .add(CSPDirective.STYLE_SRC, "https://ka-f.fontawesome.com");*/
+
+    }
+
+    private static void renderJS(IHeaderResponse response, String name) {
+        response.render(JavaScriptHeaderItem.forReference(new ContextRelativeResourceReference(name, false)));
+    }
+
+    private static void renderCSS(IHeaderResponse response, String name) {
+        response.render(CssHeaderItem.forReference(new ContextRelativeResourceReference(name, false)));
+    }
 
 	private void verificarModoDeployment() {
 		if (getConfigurationType().equals(RuntimeConfigurationType.DEPLOYMENT)){

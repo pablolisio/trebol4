@@ -1,0 +1,24 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<Configuration status="WARN">
+    <Appenders>
+        <Console name="Stdout" target="SYSTEM_OUT">
+            <PatternLayout
+                    pattern="%-5p - %-26.26c{1} - %m%n"/>
+        </Console>
+    </Appenders>
+
+    <Loggers>
+        <Logger name="org.apache.wicket" level="INFO"/>
+        <Logger name="org.apache.wicket.protocol.http.HttpSessionStore"
+                level="INFO"/>
+        <Logger name="org.apache.wicket.version" level="INFO"/>
+        <Logger name="org.apache.wicket.RequestCycle" level="INFO"/>
+
+        <!-- <Logger name="org.hibernate" level="INFO"/> -->
+        <!-- <Logger name="org.hibernate.type" level="ALL"/> -->
+
+        <Root level="INFO">
+            <AppenderRef ref="Stdout"/>
+        </Root>
+    </Loggers>
+</Configuration>

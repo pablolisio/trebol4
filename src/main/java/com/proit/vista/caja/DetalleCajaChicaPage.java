@@ -2,11 +2,7 @@ package com.proit.vista.caja;
 
 import java.text.DateFormat;
 import java.text.SimpleDateFormat;
-import java.util.ArrayList;
-import java.util.Calendar;
-import java.util.Iterator;
-import java.util.List;
-import java.util.Locale;
+import java.util.*;
 
 import org.apache.wicket.ajax.AjaxRequestTarget;
 import org.apache.wicket.ajax.form.AjaxFormComponentUpdatingBehavior;
@@ -77,7 +73,7 @@ public class DetalleCajaChicaPage extends FacturarOnLineBasePage {
 		AjaxLink<CajaChica> generarExcelLink = new AjaxLink<CajaChica>("generarExcel") {			
 			private static final long serialVersionUID = 1L;
 			@Override
-			public void onClick(AjaxRequestTarget target) {
+            public void onClick(AjaxRequestTarget target) {
 				Calendar mes = null;
 				if (mesSeleccionado!=null) {
 					mes = Calendar.getInstance();

@@ -21,10 +21,10 @@
 		
 		<div class="panel panel-default">
 			<div class="panel-heading">
-				<h1 class="panel-title">
-					<img src="images/factura-venta-64.png" alt="Facturas Venta"/>
+				<h2 class="panel-title custom-title">
+                    <i class="fa-solid fa-file-invoice fa-2xl custom-title-i-color">&nbsp;</i>
 					Facturas Venta
-				</h1>
+				</h2>
 			</div>
 			<div class="panel-body">
 			
@@ -35,7 +35,7 @@
                         
 							<div class="form-group">
 								<label class="col-sm-2 control-label">Cliente</label>
-								<div class="col-sm-10" style="width: 40%;">
+								<div class="col-sm-8">
 									<input type="text" class="form-control input-sm" placeholder="Ingrese al menos 3 d&iacute;gitos" size="30" wicket:id="clienteSearchAutoComplete" data-toggle="tooltip" title="Utilice la raz&oacute;n social" autocomplete="off"></input>
 								</div>
 								<div class="row">
@@ -47,7 +47,7 @@
 							
 							<div class="form-group">
 								<label class="col-sm-2 control-label">Evento</label>
-								<div class="col-sm-10" style="width: 40%;">
+								<div class="col-sm-8">
 									<input type="text" class="form-control input-sm" placeholder="Ingrese al menos 3 d&iacute;gitos" size="30" wicket:id="eventoSearchAutoComplete" data-toggle="tooltip" title="Utilice el nombre del evento o cliente" autocomplete="off"></input>
 								</div>
 								<div class="row">
@@ -59,7 +59,7 @@
 							
 							<div class="form-group">
 								<label class="col-sm-2 control-label">Fecha</label>
-								<div class="col-sm-10" style="width: 40%;">
+								<div class="col-sm-8">
 									<input type="text" class="form-control input-sm" placeholder="Haga click aqu&iacute;" wicket:id="datepicker" autocomplete="off"></input>
 								</div>
 								<div class="row">
@@ -72,7 +72,7 @@
 							
 							<div class="form-group">
 								<label class="col-sm-2 control-label">Seleccionar</label>
-								<div class="col-sm-10 checkbox" style="width: 40%;">
+								<div class="col-sm-8 checkbox">
 								<label>
 									<input type="checkbox" wicket:id="checkSoloFacturasXCobrarYCobroParcial"><small>Solo Facturas X Cobrar y de Cobro Parcial</small>
 								</label>
@@ -90,7 +90,7 @@
 				<div class="row">
     			<div wicket:id="listadoContainer">
 					<div class="pull-right">
-						<button wicket:id="generarExcel" class="btn btn-default btn-sm" role="button" data-toggle="popover" data-placement="right" data-content="Puede demorar algunos minutos. Debe hacer click y esperar a que el reporte se genere sin tocar nada.">Exportar reporte <span class="glyphicon glyphicon-cloud-download"></span></button>
+						<button wicket:id="generarExcel" class="btn btn-default btn-sm" role="button" data-toggle="popover" data-placement="right" data-content="Puede demorar algunos minutos. Debe hacer click y esperar a que el reporte se genere sin tocar nada.">Exportar reporte <i class="fa-solid fa-download"></i></button>
 					</div>
 		            <br/>
 		            <br/>
@@ -121,12 +121,12 @@
 								<td><span wicket:id="iva">iva</span></td>
 								<td><span wicket:id="total">total</span></td>
 								<td><span wicket:id="estado">estado</span></td>
-								<td class="text-center"><a class="btn btn-info btn-xs" wicket:id="verDetalles" href="#"><span class="glyphicon glyphicon-zoom-in"></span></a></td>
+								<td class="text-center"><a class="btn btn-info btn-xs" wicket:id="verDetalles" href="#"><i class="fa-solid fa-magnifying-glass-plus"></i></a></td>
 								<td class="text-center">
-									<a class="btn btn-success btn-xs" wicket:id="editar" href="#"><span class="glyphicon glyphicon-pencil"></span></a>
+									<a class="btn btn-success btn-xs" wicket:id="editar" href="#"><i class="fa-regular fa-pen-to-square"></i></a>
 								</td>
 								<td class="text-center">
-								<button wicket:id="botonIntentarEliminar" class="btn btn-danger btn-xs" role="button" data-toggle="modal"><span class="glyphicon glyphicon-trash"></span></button>
+								<button wicket:id="botonIntentarEliminar" class="btn btn-danger btn-xs" role="button" data-toggle="modal"><i class="fa-regular fa-trash-can"></i></button>
 								
 								<div wicket:id="eliminarModal" class="modal fade" tabindex="-1" role="dialog" aria-labelledby="myModalLabel" aria-hidden="true">
 								  <div class="modal-dialog">

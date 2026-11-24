@@ -21,10 +21,10 @@
 		
 		<div class="panel panel-default">
 			<div class="panel-heading">
-				<h1 class="panel-title">
-					<img src="images/ordenesPago-64.png" alt="Ordenes de Pago"/>
-					Ordenes de Pago
-				</h1>
+				<h2 class="panel-title custom-title">
+                    <i class="fa-solid fa-receipt fa-2xl custom-title-i-color">&nbsp;</i>
+                    Ordenes de Pago
+                </h2>
 			</div>
 			<div class="panel-body">
 			
@@ -35,7 +35,7 @@
                         
 							<div class="form-group">
 								<label class="col-sm-2 control-label">Fecha</label>
-								<div class="col-sm-10" style="width: 40%;">
+								<div class="col-sm-8">
 									<input type="text" class="form-control input-sm" placeholder="Haga click aqu&iacute;" wicket:id="datepicker" autocomplete="off"></input>
 								</div>
 								<div class="row">
@@ -48,7 +48,7 @@
 							
 							<div class="form-group">
 								<label class="col-sm-2 control-label">Proveedor</label>
-								<div class="col-sm-10" style="width: 40%;">
+								<div class="col-sm-8">
 									<input type="text" class="form-control input-sm" placeholder="Ingrese al menos 3 d&iacute;gitos" size="30" wicket:id="proveedorSearchAutoComplete" data-toggle="tooltip" title="Utilice la raz&oacute;n social" autocomplete="off"></input>
 								</div>
 								<div class="row">
@@ -60,7 +60,7 @@
 							
 							<div class="form-group">
 								<label class="col-sm-2 control-label">Nro OP</label>
-								<div class="col-sm-10" style="width: 40%;">
+								<div class="col-sm-8">
 									<input type="text" wicket:id="filtroNro" class="form-control input-sm" placeholder="Ingrese para filtrar" autocomplete="off">
 								</div>
 								<div class="row col-sm-1">
@@ -77,7 +77,7 @@
 							
 							<div class="form-group">
 								<label class="col-sm-2 control-label">Seleccionar</label>
-								<div class="col-sm-10 checkbox" style="width: 40%;">
+								<div class="col-sm-10 checkbox">
 								<label>
 									<input type="checkbox" wicket:id="soloSFYConProv"><small>Solo S/F y con Proveedor asignado</small>
 								</label>
@@ -86,7 +86,7 @@
 							
 							<div class="form-group">
 								<label class="col-sm-2 control-label">Seleccionar</label>
-								<div class="col-sm-10 checkbox" style="width: 40%;">
+								<div class="col-sm-10 checkbox">
 								<label>
 									<input type="checkbox" wicket:id="soloFacturasDePagoParcial"><small>Solo facturas Pagadas Parcial</small>
 								</label>
@@ -112,7 +112,7 @@
 								<tr>
 									<td><b>Nro. Orden</b></td>
 									<td><b>Fecha Pago</b></td>
-									<td style="width: 40%;"><b>Proveedor</b></td>
+									<td><b>Proveedor</b></td>
 									<td><b>Total Pago</b></td>
 									<td class="text-center"><b>Detalles</b></td>
 									<td class="text-center"><b>Eliminar</b></td>
@@ -125,10 +125,10 @@
 								<td><span wicket:id="proveedor">proveedor</span></td>
 								<td><span wicket:id="totalAPagar" class="text-default"></span></td>
 								<td class="text-center">
-									<a class="btn btn-info btn-xs" wicket:id="verDetalles" href="#"><span class="glyphicon glyphicon-zoom-in"></span></a>
+									<a class="btn btn-info btn-xs" wicket:id="verDetalles" href="#"><i class="fa-solid fa-magnifying-glass-plus"></i></a>
 								</td>
 								<td class="text-center">
-								<button wicket:id="botonIntentarEliminar" class="btn btn-danger btn-xs" role="button" data-toggle="modal"><span class="glyphicon glyphicon-trash"></span><span wicket:id="textoEliminar">textoEliminar</span></button>
+								<button wicket:id="botonIntentarEliminar" class="btn btn-danger btn-xs" role="button" data-toggle="modal"><i class="fa-regular fa-trash-can"></i><span wicket:id="textoEliminar">textoEliminar</span></button>
 								
 								<div wicket:id="eliminarModal" class="modal fade" tabindex="-1" role="dialog" aria-labelledby="myModalLabel" aria-hidden="true">
 								  <div class="modal-dialog">

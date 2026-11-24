@@ -1,10 +1,6 @@
 package com.proit.vista.ventas.solicitudes;
 
-import java.util.ArrayList;
-import java.util.Calendar;
-import java.util.Date;
-import java.util.Iterator;
-import java.util.List;
+import java.util.*;
 
 import org.apache.log4j.Logger;
 import org.apache.wicket.AttributeModifier;
@@ -30,9 +26,9 @@ import org.apache.wicket.model.Model;
 import org.apache.wicket.model.PropertyModel;
 import org.apache.wicket.request.mapper.parameter.PageParameters;
 
-import com.googlecode.wicket.jquery.core.Options;
-import com.googlecode.wicket.jquery.ui.form.autocomplete.AutoCompleteTextField;
-import com.googlecode.wicket.jquery.ui.form.datepicker.AjaxDatePicker;
+import org.wicketstuff.jquery.core.Options;
+import org.wicketstuff.jquery.ui.form.autocomplete.AutoCompleteTextField;
+import org.wicketstuff.jquery.ui.form.datepicker.AjaxDatePicker;
 import com.proit.modelo.TipoFactura;
 import com.proit.modelo.ventas.Cliente;
 import com.proit.modelo.ventas.DatoAdicionalFacturaVenta;
@@ -179,12 +175,17 @@ public class ConvertirAFacturaVentaPage extends FacturarOnLineBasePage {
 		final AjaxFallbackLink<DetalleFacturaVenta> agregarDetalle = new AjaxFallbackLink<DetalleFacturaVenta>("agregarDetalle") {
 			private static final long serialVersionUID = 1L;
 			@Override
-			public void onClick(AjaxRequestTarget target) {
+			public void onClick(Optional<AjaxRequestTarget> target) {
 				FacturaVenta facturaVenta = (FacturaVenta)ConvertirAFacturaVentaPage.this.getDefaultModelObject();
 				DetalleFacturaVenta detalleFacturaVenta = new DetalleFacturaVenta();
 				detalleFacturaVenta.setFacturaVenta(facturaVenta);
 				((FacturaVenta)ConvertirAFacturaVentaPage.this.getDefaultModelObject()).getListadoDetalles().add(detalleFacturaVenta);
-				target.add(detallesContainer);
+                if (target.isPresent()) {
+                    // Refresh the target component via AJAX
+                    target.get().add(detallesContainer);
+                } else {
+                    // Standard fallback request behavior (if needed)
+                }
 				actualizarImporteFinal(target);
 			}
 		};		
@@ -196,12 +197,17 @@ public class ConvertirAFacturaVentaPage extends FacturarOnLineBasePage {
 		final AjaxFallbackLink<DatoAdicionalFacturaVenta> agregarDatoAdicional = new AjaxFallbackLink<DatoAdicionalFacturaVenta>("agregarDatoAdicional") {
 			private static final long serialVersionUID = 1L;
 			@Override
-			public void onClick(AjaxRequestTarget target) {
+			public void onClick(Optional<AjaxRequestTarget> target) {
 				FacturaVenta facturaVenta = (FacturaVenta)ConvertirAFacturaVentaPage.this.getDefaultModelObject();
 				DatoAdicionalFacturaVenta datoAdicionalFacturaVenta = new DatoAdicionalFacturaVenta();
 				datoAdicionalFacturaVenta.setFacturaVenta(facturaVenta);
 				((FacturaVenta)ConvertirAFacturaVentaPage.this.getDefaultModelObject()).getListadoDatosAdicionales().add(datoAdicionalFacturaVenta);
-				target.add(datosAdicionalesContainer);
+                if (target.isPresent()) {
+                    // Refresh the target component via AJAX
+                    target.get().add(datosAdicionalesContainer);
+                } else {
+                    // Standard fallback request behavior (if needed)
+                }
 			}
 		};
 		IModel<String> nroOrdenCompraModel = new PropertyModel<String>(getDefaultModel(), "nroOrdenCompra");
@@ -578,7 +584,7 @@ public class ConvertirAFacturaVentaPage extends FacturarOnLineBasePage {
 				cantidadTextField.add(new AjaxFormComponentUpdatingBehavior("change") { //Antes se usaba 'onchange'
 					private static final long serialVersionUID = 1L;
 					protected void onUpdate(AjaxRequestTarget target) {
-						actualizarImporteFinal(target);
+						actualizarImporteFinal(Optional.of(target));
 		            }
 		        });
 				
@@ -591,7 +597,7 @@ public class ConvertirAFacturaVentaPage extends FacturarOnLineBasePage {
 				importeTextField.add(new AjaxFormComponentUpdatingBehavior("change") { //Antes se usaba 'onchange'
 					private static final long serialVersionUID = 1L;
 					protected void onUpdate(AjaxRequestTarget target) {
-						actualizarImporteFinal(target);
+						actualizarImporteFinal(Optional.of(target));
 		            }
 		        });
 				item.add(cantidadTextField);
@@ -607,10 +613,15 @@ public class ConvertirAFacturaVentaPage extends FacturarOnLineBasePage {
 					private static final long serialVersionUID = 1L;
 					
 					@Override
-					public void onClick(AjaxRequestTarget target) {
+					public void onClick(Optional<AjaxRequestTarget> target) {
 						DetalleFacturaVenta detalleSeleccionado = (DetalleFacturaVenta) getModelObject();
 						detalleSeleccionado.setBorrado(true);
-						target.add(detallesContainer);
+                        if (target.isPresent()) {
+                            // Refresh the target component via AJAX
+                            target.get().add(detallesContainer);
+                        } else {
+                            // Standard fallback request behavior (if needed)
+                        }
 						actualizarImporteFinal(target);
 					}
 				};
@@ -647,10 +658,15 @@ public class ConvertirAFacturaVentaPage extends FacturarOnLineBasePage {
 					private static final long serialVersionUID = 1L;
 					
 					@Override
-					public void onClick(AjaxRequestTarget target) {
+					public void onClick(Optional<AjaxRequestTarget> target) {
 						DatoAdicionalFacturaVenta datoAdicionalSeleccionado = (DatoAdicionalFacturaVenta) getModelObject();
 						datoAdicionalSeleccionado.setBorrado(true);
-						target.add(datosAdicionalesContainer);
+                        if (target.isPresent()) {
+                            // Refresh the target component via AJAX
+                            target.get().add(datosAdicionalesContainer);
+                        } else {
+                            // Standard fallback request behavior (if needed)
+                        }
 						actualizarImporteFinal(target);
 					}
 				};
@@ -747,10 +763,15 @@ public class ConvertirAFacturaVentaPage extends FacturarOnLineBasePage {
 		tipoModel.setObject(tipoSeleccionado);
 		return new DropDownChoice<TipoFactura>("tipoFacturaAAnular", tipoModel, tiposFactura, new ChoiceRenderer<TipoFactura>("nombre"));
 	}
-		
-	private void actualizarImporteFinal(AjaxRequestTarget target) {
+
+    private void actualizarImporteFinal(Optional<AjaxRequestTarget> target) {
 		actualizarImporteFinal();
-		target.add(importeFinalInput);
+        if (target.isPresent()) {
+            // Refresh the target component via AJAX
+            target.get().add(importeFinalInput);
+        } else {
+            // Standard fallback request behavior (if needed)
+        }
 	}
 
 	private void actualizarImporteFinal() {

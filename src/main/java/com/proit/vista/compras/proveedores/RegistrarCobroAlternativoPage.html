@@ -21,26 +21,26 @@
 
 		<div class="panel panel-default">
 			<div class="panel-heading">
-				<h2 class="panel-title">
-					<img src="images/proveedores-64.png" alt="Cobros Alternativos"/>
+				<h2 class="panel-title custom-title">
+                    <i class="fa-solid fa-people-carry-box fa-2xl custom-title-i-color">&nbsp;</i>
 					<span wicket:id="title">Cobro Alternativo</span>
 					<small><span wicket:id="secondaryTitle">Crear</span></small>
 				</h2>
 			</div>
-			<div class="panel-body" style="width: 70%;">
+			<div class="panel-body">
 			
 				<div class="errorLogin" wicket:id="feedback"></div>
 			
 				<form class="form-horizontal" role="form" wicket:id="form">
 				  <div class="form-group">
 				    <label class="col-sm-2 control-label">Titular<small data-toggle="tooltip" title="Campo obligatorio">&nbsp;*</small></label>
-				    <div class="col-sm-10">
+				    <div class="col-sm-8">
 				      <input type="text" class="form-control" placeholder="Titular" wicket:id="titular" autocomplete="off">
 				    </div>
 				  </div>
 				  <div class="form-group">
 				    <label class="col-sm-2 control-label">CUIT / CUIL<small data-toggle="tooltip" title="Campo obligatorio">&nbsp;*</small></label>
-				    <div class="col-sm-10">
+				    <div class="col-sm-8">
 				      <input type="text" class="form-control" placeholder="CUIT / CUIL" wicket:id="cuitCuil" autocomplete="off">
 				    </div>
 				  </div>
@@ -51,7 +51,7 @@
 
 				  <div class="form-group" wicket:id="tipoCuentaContainer">
 				  	<label class="col-sm-2 control-label">Tipo Cuenta</label>
-				    <div class="col-sm-10">
+				    <div class="col-sm-8">
 					    <select class="form-control" wicket:id="tipoCuenta">
 						  <option>Caja de Ahorro</option>
 						  <option>Cuenta Corriente</option>
@@ -60,13 +60,13 @@
 				  </div>
 				  <div class="form-group">
 				    <label class="col-sm-2 control-label">Nro Cuenta</label>
-				    <div class="col-sm-10">
+				    <div class="col-sm-8">
 				      <input type="text" class="form-control" placeholder="Nro Cuenta" wicket:id="nroCuenta" autocomplete="off">
 				    </div>
 				  </div>
 				  <div class="form-group" wicket:id="bancoContainer">
 				  	<label class="col-sm-2 control-label">Banco</label>
-				    <div class="col-sm-10">
+				    <div class="col-sm-8">
 					    <select class="form-control" wicket:id="banco">
 						  <option>Santander Rio</option>
 						  <option>Nacion</option>
@@ -75,18 +75,15 @@
 				  </div>
 				  <div class="form-group">
 				    <label class="col-sm-2 control-label">CBU<small data-toggle="tooltip" title="Campo obligatorio">&nbsp;*</small></label>
-				    <div class="col-sm-10">
+				    <div class="col-sm-8">
 				      <input type="text" class="form-control" placeholder="CBU" wicket:id="cbu" autocomplete="off">
 				    </div>
 				  </div>
 				  
-				  <div class="row">
-				  <div class="form-group pull-right">
-				  	
+				  <div class="pull-right">
 				  	<input type="submit" value="Guardar" class="btn btn-success"/>				  	
 				  	<button class="btn btn-default" wicket:id="cancelarLink">Cancelar</button>
 				  </div>
-				  </div>				  
 				</form>
 					
 			</div>

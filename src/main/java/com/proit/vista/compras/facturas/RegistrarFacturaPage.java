@@ -24,9 +24,9 @@ import org.apache.wicket.request.mapper.parameter.PageParameters;
 import org.apache.wicket.validation.validator.DateValidator;
 import org.apache.wicket.validation.validator.StringValidator;
 
-import com.googlecode.wicket.jquery.core.Options;
-import com.googlecode.wicket.jquery.ui.form.autocomplete.AutoCompleteTextField;
-import com.googlecode.wicket.jquery.ui.form.datepicker.AjaxDatePicker;
+import org.wicketstuff.jquery.core.Options;
+import org.wicketstuff.jquery.ui.form.autocomplete.AutoCompleteTextField;
+import org.wicketstuff.jquery.ui.form.datepicker.AjaxDatePicker;
 import com.proit.modelo.TipoFactura;
 import com.proit.modelo.compras.EstadoFacturaCompra;
 import com.proit.modelo.compras.FacturaCompra;
@@ -94,7 +94,7 @@ public class RegistrarFacturaPage extends FacturarOnLineBasePage {
 			private static final long serialVersionUID = 1L;
 
 			@Override
-			public void onClick(AjaxRequestTarget target) {
+            public void onClick(AjaxRequestTarget target) {
 				modificarFechaSeleccionada(ajaxDatePicker, target, true);
 			}
 		};

@@ -1,11 +1,14 @@
 package com.proit.vista.base;
 
 import org.apache.wicket.authroles.authorization.strategies.role.annotations.AuthorizeInstantiation;
+import org.apache.wicket.markup.head.IHeaderResponse;
+import org.apache.wicket.markup.head.JavaScriptHeaderItem;
 import org.apache.wicket.markup.html.WebMarkupContainer;
 import org.apache.wicket.markup.html.basic.Label;
 import org.apache.wicket.request.mapper.parameter.PageParameters;
 
 import com.proit.servicios.NotificacionesService;
+import org.apache.wicket.request.resource.ContextRelativeResourceReference;
 
 @AuthorizeInstantiation({"Administrador","Solo Lectura","Desarrollador", "Solicitante Pagos", "Solicitante Facturas Ventas", "Editor Solicitudes Factura"})
 public class FacturarOnLinePage extends FacturarOnLineBasePage {
@@ -40,5 +43,12 @@ public class FacturarOnLinePage extends FacturarOnLineBasePage {
 			alertaContainer.setVisible(false);
 		}
 	}
+
+    @Override
+    public void renderHead(IHeaderResponse response) {
+        super.renderHead(response);
+
+        response.render(JavaScriptHeaderItem.forReference(new ContextRelativeResourceReference("js/openMenuAutomatically.js", false)));
+    }
 
 }

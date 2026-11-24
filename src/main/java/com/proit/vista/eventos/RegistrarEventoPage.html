@@ -16,26 +16,26 @@
 
 		<div class="panel panel-default">
 			<div class="panel-heading">
-				<h2 class="panel-title">
-					<img src="images/evento.png" alt="Eventos"/>
+				<h2 class="panel-title custom-title">
+                    <i class="fa-solid fa-calendar-days fa-2xl custom-title-i-color">&nbsp;</i>
 					Eventos
 					<small><span wicket:id="secondaryTitle">Crear</span></small>
 				</h2>
 			</div>
-			<div class="panel-body" style="width: 70%;">
+			<div class="panel-body">
 			
 				<div class="errorLogin" wicket:id="feedback"></div>
 			
 				<form class="form-horizontal" role="form" wicket:id="form">
 				  <div class="form-group">
 				  	<label class="col-sm-3 control-label">Raz&oacute;n Social Cliente<small data-toggle="tooltip" title="Campo obligatorio">&nbsp;*</small></label>
-					<div class="col-sm-9">
+					<div class="col-sm-8">
 						<input type="text" class="form-control" placeholder="Ingrese al menos 3 d&iacute;gitos" size="30" wicket:id="clienteSearchAutocomplete" data-toggle="tooltip" title="Utilice la raz&oacute;n social" autofocus></input>
 					</div>
 				  </div>
 				  <div class="form-group">
 				    <label class="col-sm-3 control-label">Nombre Evento<small data-toggle="tooltip" title="Campo obligatorio">&nbsp;*</small></label>
-				    <div class="col-sm-9">
+				    <div class="col-sm-8">
 				      <input type="text" class="form-control" placeholder="Nombre" wicket:id="nombre" autofocus  autocomplete="off">
 				    </div>
 				  </div>
@@ -51,11 +51,11 @@
 						  <div class="form-group">
 						    <label class="col-sm-3 control-label">Total Evento<small data-toggle="tooltip" title="Campo obligatorio">&nbsp;*</small></label>
 							    <div class="col-sm-3">
-						    		<div class="input-group"><span class="input-group-addon">$</span><input type="text" class="form-control text-right" placeholder="Total Evento" wicket:id="totalEvento" autocomplete="off" onClick="this.select()"/></div>
+						    		<div class="input-group"><span class="input-group-addon">$</span><input type="text" class="form-control text-right select-on-click" placeholder="Total Evento" wicket:id="totalEvento" autocomplete="off"/></div>
 						    	</div>
 						    <label class="col-sm-3 control-label">Total Evento con IVA<small data-toggle="tooltip" title="Campo obligatorio">&nbsp;*</small></label>
 							    <div class="col-sm-3">
-						    		<div class="input-group"><span class="input-group-addon">$</span><input type="text" class="form-control text-right" placeholder="Total Evento con IVA" wicket:id="totalEventoConIVA" autocomplete="off" onClick="this.select()"/></div>
+						    		<div class="input-group"><span class="input-group-addon">$</span><input type="text" class="form-control text-right select-on-click" placeholder="Total Evento con IVA" wicket:id="totalEventoConIVA" autocomplete="off"/></div>
 						    	</div>
 						    <div wicket:id="recordatorio"><span class="col-md-9 col-md-offset-3 text-warning"><em>NOTA: Si modific&oacute; Total Evento, recuerde editar la Solicitud de Factura Venta</em></span></div>
 						  </div>
@@ -64,11 +64,11 @@
 						  <div class="form-group">
 						    <label class="col-sm-3 control-label">Costo Total<small data-toggle="tooltip" title="Campo obligatorio">&nbsp;*</small></label>
 							    <div class="col-sm-3">
-						    		<div class="input-group"><span class="input-group-addon">$</span><input type="text" class="form-control text-right" placeholder="Costo Total" wicket:id="costoTotal" autocomplete="off" onClick="this.select()"/></div>
+						    		<div class="input-group"><span class="input-group-addon">$</span><input type="text" class="form-control text-right select-on-click" placeholder="Costo Total" wicket:id="costoTotal" autocomplete="off"/></div>
 						    	</div>
 						    <label class="col-sm-3 control-label">Costo Total con IVA<small data-toggle="tooltip" title="Campo obligatorio">&nbsp;*</small></label>
 							    <div class="col-sm-3">
-						    		<div class="input-group"><span class="input-group-addon">$</span><input type="text" class="form-control text-right" placeholder="Costo Total con IVA" wicket:id="costoTotalConIVA" autocomplete="off" onClick="this.select()"/></div>
+						    		<div class="input-group"><span class="input-group-addon">$</span><input type="text" class="form-control text-right select-on-click" placeholder="Costo Total con IVA" wicket:id="costoTotalConIVA" autocomplete="off"/></div>
 						    	</div>
 						  </div>
 						 </li>
@@ -98,7 +98,7 @@
 				  </div>
 				  
 						 
-				  <div class="form-group pull-right">
+				  <div class="pull-right">
 				  	<button type="submit" class="btn btn-success"><span wicket:id="btnSubmitText">guardar</span></button>
 					<a href="eventos" class="btn btn-default">Cancelar</a>
 				  </div>

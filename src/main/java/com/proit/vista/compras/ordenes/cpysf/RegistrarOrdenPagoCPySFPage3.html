@@ -16,13 +16,13 @@
 		
 		<div class="panel panel-default">
 			<div class="panel-heading">
-				<h2 class="panel-title">
-					<img src="images/ordenesPago-64.png" alt="OrdenesPago"/>
+				<h2 class="panel-title custom-title">
+					<i class="fa-solid fa-receipt fa-2xl custom-title-i-color">&nbsp;</i>
 					Ordenes de Pago Con Prov y Sin Fact
 					<small><span>Detalles Finales (Paso 4 de 5)</span></small>
 				</h2>
 			</div>
-			<div class="panel-body" style="width: 70%;">
+			<div class="panel-body">
 			
 				<form class="form-horizontal" role="form" wicket:id="form">				
 
@@ -31,7 +31,7 @@
 				  
                  <div class="form-group">
 				    	<label class="col-sm-3 control-label">Fecha OP<small data-toggle="tooltip" title="Campo obligatorio">&nbsp;*</small></label>
-				    	<div class="col-sm-10" style="width: 40%;">
+				    	<div class="col-sm-3">
 							<input type="text" class="form-control" placeholder="Haga click aqu&iacute;" wicket:id="datepicker"></input>
 						</div>
 						<div class="row">
@@ -42,7 +42,7 @@
 				  </div>
 				  <div class="form-group">
 				    	<label class="col-sm-3 control-label">Evento<small data-toggle="tooltip" title="Campo obligatorio">&nbsp;*</small></label>
-				    	<div class="col-sm-10" style="width: 40%;">
+				    	<div class="col-sm-3">
 							<input type="text" class="form-control" placeholder="Ingrese al menos 3 d&iacute;gitos" size="30" wicket:id="eventoSearchAutoComplete" data-toggle="tooltip" title="Utilice el nombre del evento o cliente"></input>
 						</div>
 						<div class="col-sm-2 checkbox" data-toggle="tooltip" title="Permite no ingresar evento.">
@@ -53,7 +53,7 @@
 				  </div>
 				  <div class="form-group">
 				    	<label class="col-sm-3 control-label">Plan de Cuenta<small data-toggle="tooltip" title="Campo obligatorio">&nbsp;*</small></label>
-				    	<div class="col-sm-10" style="width: 40%;">
+				    	<div class="col-sm-3">
 							<select class="form-control" wicket:id="planCuenta">
 							  <option>Honorario</option>
 							  <option>Flete</option>
@@ -62,19 +62,19 @@
 				  </div>
 				  <div class="form-group">
 				    	<label class="col-sm-3 control-label">Concepto</label>
-				    	<div class="col-sm-10" style="width: 40%;">
+				    	<div class="col-sm-3">
 							<input type="text" class="form-control" placeholder="Concepto" wicket:id="concepto" autocomplete="off">
 						</div>
 				  </div>
 				  <div class="form-group">
 				  	<label class="col-sm-3 control-label">Observaciones</label>
-				  	<div class="col-sm-10" style="width: 40%;">
+				  	<div class="col-sm-3">
 						<textarea class="form-control" rows="3" placeholder="Observaciones" wicket:id="observaciones" autocomplete="off"></textarea>
 					</div>
 				  </div>
 				  <div class="form-group">
 				    	<label class="col-sm-3 control-label">Solicitado Por:<small data-toggle="tooltip" title="Campo obligatorio">&nbsp;*</small></label>
-				    	<div class="col-sm-10" style="width: 40%;">
+				    	<div class="col-sm-3">
 							<select class="form-control" wicket:id="solicitante">
 							  <option>Angel</option>
 							  <option>Angela</option>
@@ -84,7 +84,7 @@
 				  
 				  
 				  <div class="col-md-5 col-md-offset-9">
-				  	<button type="submit" class="btn btn-info">Siguiente <span class="glyphicon glyphicon-chevron-right"></span></button>
+				  	<button type="submit" class="btn btn-info">Siguiente <i class="fa-solid fa-chevron-right"></i></button>
 					<a href="registrar-op" class="btn btn-default">Cancelar</a>
 				  </div>
 				</form>				

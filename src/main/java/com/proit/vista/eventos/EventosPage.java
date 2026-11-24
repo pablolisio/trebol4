@@ -90,7 +90,7 @@ public class EventosPage extends FacturarOnLineBasePage {
 		final AjaxButton filterButton = new AjaxButton("buscar") {
 			private static final long serialVersionUID = 1L;
 			@Override
-			protected void onSubmit(AjaxRequestTarget target, Form<?> form) {
+			protected void onSubmit(AjaxRequestTarget target) {
 				super.onSubmit();
 				container.setVisible(true);//Una vez utilizado el filtro lo empiezo a mostrar siempre el listado
 				msjFiltrar.setVisible(false);//Una vez utilizado el filtro no lo muestro mas al msj
@@ -184,9 +184,9 @@ public class EventosPage extends FacturarOnLineBasePage {
 				    protected void onComponentTag(final ComponentTag tag){
 						super.onComponentTag(tag);
 				        if (cerrado) {
-					        tag.put("class", "glyphicon glyphicon-ok text-success");
+					        tag.put("class", "fa-solid fa-check text-success");
 				        } else {
-				        	tag.put("class", "glyphicon glyphicon-minus text-danger");
+				        	tag.put("class", "fa-solid fa-minus text-danger");
 				        }
 					}
 				};
@@ -199,9 +199,9 @@ public class EventosPage extends FacturarOnLineBasePage {
 				    protected void onComponentTag(final ComponentTag tag){
 						super.onComponentTag(tag);
 				        if (costoFinal) {
-					        tag.put("class", "glyphicon glyphicon-ok text-success");
+					        tag.put("class", "fa-solid fa-check text-success");
 				        } else {
-				        	tag.put("class", "glyphicon glyphicon-minus text-danger");
+				        	tag.put("class", "fa-solid fa-minus text-danger");
 				        }
 					}
 				};

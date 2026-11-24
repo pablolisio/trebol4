@@ -26,9 +26,9 @@ import org.apache.wicket.model.IModel;
 import org.apache.wicket.model.Model;
 import org.apache.wicket.request.mapper.parameter.PageParameters;
 
-import com.googlecode.wicket.jquery.core.Options;
-import com.googlecode.wicket.jquery.ui.form.autocomplete.AutoCompleteTextField;
-import com.googlecode.wicket.jquery.ui.form.datepicker.AjaxDatePicker;
+import org.wicketstuff.jquery.core.Options;
+import org.wicketstuff.jquery.ui.form.autocomplete.AutoCompleteTextField;
+import org.wicketstuff.jquery.ui.form.datepicker.AjaxDatePicker;
 import com.proit.modelo.ventas.Cliente;
 import com.proit.modelo.ventas.Cobranza;
 import com.proit.modelo.ventas.FacturaVenta;
@@ -165,9 +165,9 @@ public class CobranzasPage extends FacturarOnLineBasePage {
 				    protected void onComponentTag(final ComponentTag tag){
 						super.onComponentTag(tag);
 				        if (retencionesValidadas) {
-					        tag.put("class", "glyphicon glyphicon-ok");
+					        tag.put("class", "fa-solid fa-check");
 				        } else {
-				        	tag.put("class", "glyphicon glyphicon-minus");
+				        	tag.put("class", "fa-solid fa-minus");
 				        }
 					}
 				};

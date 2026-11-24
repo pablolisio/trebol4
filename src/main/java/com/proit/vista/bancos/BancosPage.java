@@ -86,9 +86,9 @@ public class BancosPage extends FacturarOnLineBasePage {
 				    protected void onComponentTag(final ComponentTag tag){
 						super.onComponentTag(tag);
 				        if (actual) {
-					        tag.put("class", "glyphicon glyphicon-ok text-success");
+					        tag.put("class", "fa-solid fa-toggle-on text-success");
 				        } else {
-				        	tag.put("class", "glyphicon glyphicon-minus text-danger");
+				        	tag.put("class", "fa-solid fa-toggle-off text-warning");
 				        }
 					}
 				};

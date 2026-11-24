@@ -73,7 +73,7 @@ public abstract class ListMultipleChoiceTransfer extends Panel {
 			private static final long serialVersionUID = 1L;
 
 			@Override
-			protected void onSubmit(AjaxRequestTarget target, Form<?> form) {
+            protected void onSubmit(AjaxRequestTarget target) {
 				update(target,selectedOriginals, originals, destinations);
 			}
 		};
@@ -82,7 +82,7 @@ public abstract class ListMultipleChoiceTransfer extends Panel {
 		remove = new AjaxButton("remove") {
 			private static final long serialVersionUID = 1L;
 			@Override
-			protected void onSubmit(AjaxRequestTarget target, Form<?> form) {
+            protected void onSubmit(AjaxRequestTarget target) {
 				update(target, selectedDestinations, destinations, originals);
 			}
 		};

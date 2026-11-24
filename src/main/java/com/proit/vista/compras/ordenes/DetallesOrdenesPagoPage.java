@@ -2,11 +2,7 @@ package com.proit.vista.compras.ordenes;
 
 import java.text.DateFormat;
 import java.text.SimpleDateFormat;
-import java.util.Collections;
-import java.util.Comparator;
-import java.util.Iterator;
-import java.util.List;
-import java.util.Locale;
+import java.util.*;
 
 import org.apache.wicket.ajax.AjaxRequestTarget;
 import org.apache.wicket.ajax.markup.html.AjaxFallbackLink;
@@ -205,7 +201,7 @@ public class DetallesOrdenesPagoPage extends FacturarOnLineBasePage {
 		AjaxLink<OrdenPago> generarExcelLink = new AjaxLink<OrdenPago>("generarExcel") {			
 			private static final long serialVersionUID = 1L;
 			@Override
-			public void onClick(AjaxRequestTarget target) {
+            public void onClick(AjaxRequestTarget target) {
 				//Genero siempre el archivo. Caso OP CPySF, luego creo factura correspondiente, ahi la OP cambio (ya no es SF)
 				String CBU = (proveedor!=null && proveedor.getCuentaBancaria()!=null)?proveedor.getCuentaBancaria().getCbu():null;
 				String alias = (proveedor!=null && proveedor.getCuentaBancaria()!=null)?proveedor.getCuentaBancaria().getAlias():null;
@@ -248,7 +244,7 @@ public class DetallesOrdenesPagoPage extends FacturarOnLineBasePage {
 		solicitudPagoContainer.add(new AjaxFallbackLink<SolicitudPago>("linkSolicitudPago") {					
 			private static final long serialVersionUID = 1L;			
 			@Override
-			public void onClick(AjaxRequestTarget target) {
+			public void onClick(Optional<AjaxRequestTarget> target) {
 				SolicitudPagoService solicitudPagoService = new SolicitudPagoService();
 				SolicitudPago solicitudPago = (SolicitudPago) solicitudPagoService.get(ordenPago.getSolicitudPago().getId());
 				setResponsePage(new DetallesSolicitudesPagoPage(solicitudPago));

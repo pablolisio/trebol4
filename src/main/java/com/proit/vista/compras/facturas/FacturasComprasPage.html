@@ -21,10 +21,10 @@
 		
 		<div class="panel panel-default">
 			<div class="panel-heading">
-				<h1 class="panel-title">
-					<img src="images/facturas-64.png" alt="Facturas Compra"/>
-					Facturas Compra
-				</h1>
+				<h2 class="panel-title custom-title">
+                    <i class="fa-solid fa-file-invoice fa-2xl custom-title-i-color">&nbsp;</i>
+                    Facturas Compra
+                </h2>
 			</div>
 			<div class="panel-body">
 			
@@ -35,7 +35,7 @@
                         
 							<div class="form-group">
 								<label class="col-sm-2 control-label">Proveedor</label>
-								<div class="col-sm-10" style="width: 40%;">
+								<div class="col-sm-8">
 									<input type="text" class="form-control input-sm" placeholder="Ingrese al menos 3 d&iacute;gitos" size="30" wicket:id="proveedorSearchAutoComplete" data-toggle="tooltip" title="Utilice la raz&oacute;n social" autocomplete="off"></input>
 								</div>
 								<div class="row">
@@ -47,7 +47,7 @@
 							
 							<div class="form-group">
 								<label class="col-sm-2 control-label">Fecha</label>
-								<div class="col-sm-10" style="width: 40%;">
+								<div class="col-sm-8">
 									<input type="text" class="form-control input-sm" placeholder="Haga click aqu&iacute;" wicket:id="datepicker" autocomplete="off"></input>
 								</div>
 								<div class="row">
@@ -60,7 +60,7 @@
 							
 							<div class="form-group">
 								<label class="col-sm-2 control-label">Seleccionar</label>
-								<div class="col-sm-10 checkbox" style="width: 40%;">
+								<div class="col-sm-8">
 								<label>
 									<input type="checkbox" wicket:id="soloFacturasPendientesYParciales"><small>Solo Facturas Pendientes de Pago y de Pago Parcial</small>
 								</label>
@@ -78,7 +78,7 @@
 				<div class="row">
     			<div wicket:id="listadoContainer">
 					<div class="pull-right">
-						<button wicket:id="generarExcel" class="btn btn-default btn-sm" role="button" data-toggle="popover" data-placement="right" data-content="Puede demorar algunos minutos. Debe hacer click y esperar a que el reporte se genere sin tocar nada.">Exportar reporte <span class="glyphicon glyphicon-cloud-download"></span></button>
+						<button wicket:id="generarExcel" class="btn btn-default btn-sm" role="button" data-toggle="popover" data-placement="right" data-content="Puede demorar algunos minutos. Debe hacer click y esperar a que el reporte se genere sin tocar nada.">Exportar reporte <i class="fa-solid fa-download"></i></button>
 					</div>
 		            <br/>
 		            <br/>
@@ -88,7 +88,7 @@
 							<thead>
 								<tr>
 									<td><b>Fecha</b></td>
-									<td style="width: 40%;"><b>Proveedor</b></td>
+									<td><b>Proveedor</b></td>
 									<td><b>Nro. Factura</b></td>
 									<td><b>Total</b></td>
 									<td><b>Estado</b></td>
@@ -103,9 +103,9 @@
 								<td><span wicket:id="nro">nro</span></td>
 								<td><span wicket:id="total">total</span></td>
 								<td><span wicket:id="estado">estado</span></td>
-								<td class="text-center"><a class="btn btn-info btn-xs" wicket:id="verDetalles" href="#"><span class="glyphicon glyphicon-zoom-in"></span></a></td>
+								<td class="text-center"><a class="btn btn-info btn-xs" wicket:id="verDetalles" href="#"><i class="fa-solid fa-magnifying-glass-plus"></i></a></td>
 								<td class="text-center">
-								<button wicket:id="botonIntentarEliminar" class="btn btn-danger btn-xs" role="button" data-toggle="modal"><span class="glyphicon glyphicon-trash"></span></button>
+								<button wicket:id="botonIntentarEliminar" class="btn btn-danger btn-xs" role="button" data-toggle="modal"><i class="fa-regular fa-trash-can"></i></button>
 								
 								
 								<div wicket:id="eliminarModal" class="modal fade" tabindex="-1" role="dialog" aria-labelledby="myModalLabel" aria-hidden="true">

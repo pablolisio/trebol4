@@ -16,13 +16,13 @@
 		
 		<div class="panel panel-default">
 			<div class="panel-heading">
-				<h2 class="panel-title">
-					<img src="images/cobranzas-64.png" alt="Cobranzas"/>
+				<h2 class="panel-title custom-title">
+					<i class="fa-solid fa-dollar-sign fa-2xl custom-title-i-color">&nbsp;</i>
 					Cobranzas
 					<small><span>Seleccionar Cliente y Facturas (Paso 1 de 4)</span></small>
 				</h2>
 			</div>
-			<div class="panel-body" style="width: 70%;">
+			<div class="panel-body">
 			
 				<form class="form-horizontal" role="form" wicket:id="form">				
 
@@ -30,7 +30,7 @@
 				  
 				  <div class="form-group">
 						<label class="col-sm-3 control-label">Cliente<small data-toggle="tooltip" title="Campo obligatorio">&nbsp;*</small></label>
-						<div class="col-sm-10" style="width: 40%;">
+						<div class="col-sm-6">
 							<input type="text" class="form-control" placeholder="Ingrese al menos 3 d&iacute;gitos" size="30" wicket:id="clienteSearchAutocomplete" data-toggle="tooltip" title="Utilice la raz&oacute;n social" autofocus></input>
 						</div>
 						<!-- <div class="row">
@@ -70,19 +70,19 @@
                   
                   <div class="form-group">
 				    <label class="col-sm-3 control-label">Importe Final<small data-toggle="tooltip" title="Campo obligatorio">&nbsp;*</small></label>
-					    <div class="col-sm-10" style="width: 30%;">
-				    		<div class="input-group"><span class="input-group-addon">$</span><input type="text" class="form-control text-right" placeholder="Importe Final" wicket:id="importeFinal" onClick="this.select()"></div>
+					    <div class="col-sm-2">
+				    		<div class="input-group"><span class="input-group-addon">$</span><input type="text" class="form-control text-right select-on-click" placeholder="Importe Final" wicket:id="importeFinal"></div>
 						</div>
 				  </div>
                   <div class="form-group">
 				    <label class="col-sm-3 control-label">Importe Parcial<small data-toggle="tooltip" title="Campo obligatorio">&nbsp;*</small></label>
-				    	<div class="col-sm-10" style="width: 30%;">
-				    		<div class="input-group"><span class="input-group-addon">$</span><input type="text" class="form-control text-right" placeholder="Importe Parcial" wicket:id="importeParcial" autocomplete="off" onClick="this.select()"></div>
+				    	<div class="col-sm-2">
+				    		<div class="input-group"><span class="input-group-addon">$</span><input type="text" class="form-control text-right select-on-click" placeholder="Importe Parcial" wicket:id="importeParcial" autocomplete="off"></div>
 						</div>
 				  </div>
 				  
 				  <div class="col-md-5 col-md-offset-9">
-				  	<button type="submit" class="btn btn-info">Siguiente <span class="glyphicon glyphicon-chevron-right"></span></button>
+				  	<button type="submit" class="btn btn-info">Siguiente <i class="fa-solid fa-chevron-right"></i></button>
 					<a href="cobranzas" class="btn btn-default">Volver</a>
 				  </div>
 				</form>				

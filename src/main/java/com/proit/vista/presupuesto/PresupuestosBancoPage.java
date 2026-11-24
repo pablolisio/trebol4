@@ -30,8 +30,8 @@ import org.apache.wicket.model.IModel;
 import org.apache.wicket.model.Model;
 import org.apache.wicket.request.mapper.parameter.PageParameters;
 
-import com.googlecode.wicket.jquery.core.Options;
-import com.googlecode.wicket.jquery.ui.form.datepicker.AjaxDatePicker;
+import org.wicketstuff.jquery.core.Options;
+import org.wicketstuff.jquery.ui.form.datepicker.AjaxDatePicker;
 import com.proit.modelo.auxiliar.ItemListaPresupuestoBanco;
 import com.proit.servicios.PresupuestoCustomService;
 import com.proit.servicios.compras.OrdenPagoService;
@@ -161,7 +161,7 @@ public class PresupuestosBancoPage extends FacturarOnLineBasePage {
 				    protected void onComponentTag(final ComponentTag tag){
 						super.onComponentTag(tag);
 				        if (debitado) {
-					        tag.put("class", "glyphicon glyphicon-ok text-success");
+					        tag.put("class", "fa-solid fa-check text-success");
 				        } else {
 				        	tag.put("class", "text-danger");
 				        }

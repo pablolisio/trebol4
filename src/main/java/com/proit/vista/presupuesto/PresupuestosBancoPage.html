@@ -21,8 +21,8 @@
 		
 		<div class="panel panel-default">
 			<div class="panel-heading">
-				<h2 class="panel-title">
-					<img src="images/bank.png" alt="Presupuesto Banco"/>
+				<h2 class="panel-title custom-title">
+					<i class="fa-solid fa-building-columns fa-2xl custom-title-i-color">&nbsp;</i>
 					Presupuesto Banco
 				</h2>
 			</div>
@@ -72,7 +72,7 @@
 						<table class="table">
 							<thead>
 								<tr>
-									<td style="width: 40%;"><strong>Proveedor / Detalle</strong></td>
+									<td><strong>Proveedor / Detalle</strong></td>
 									<td><strong>Banco</strong></td>
 									<td><strong>Nro. Cheque</strong></td>
 									<td><strong>Fecha</strong></td>
@@ -89,9 +89,9 @@
 									<td><span wicket:id="fecha">fecha</span></td>
 									<td class="active text-right"><span wicket:id="importe">importe</span></td>
 									<td class="text-center">
-										<a class="btn btn-warning btn-xs" wicket:id="debitarDesdebitarLink" href="#"><small><span wicket:id="debitado" data-toggle="tooltip" title="Debitar / Cancelar D&eacute;bito">cerrado</span></small></a>
+										<a class="btn btn-warning btn-xs" wicket:id="debitarDesdebitarLink" href="#"><small><i wicket:id="debitado" data-toggle="tooltip" title="Debitar / Cancelar D&eacute;bito">cerrado</i></small></a>
 									</td>
-									<td class="text-center"><a class="btn btn-success btn-xs" wicket:id="editar" href="#"><span class="glyphicon glyphicon-pencil"></span></a></td>
+									<td class="text-center"><a class="btn btn-success btn-xs" wicket:id="editar" href="#"><i class="fa-regular fa-pen-to-square"></i></a></td>
 								</tr>									
 							</tbody>
 						</table>

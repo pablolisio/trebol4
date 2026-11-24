@@ -1,10 +1,6 @@
 package com.proit.vista.caja;
 
-import java.util.ArrayList;
-import java.util.Calendar;
-import java.util.Date;
-import java.util.Iterator;
-import java.util.List;
+import java.util.*;
 
 import org.apache.log4j.Logger;
 import org.apache.wicket.ajax.AjaxRequestTarget;
@@ -25,8 +21,8 @@ import org.apache.wicket.model.Model;
 import org.apache.wicket.model.PropertyModel;
 import org.apache.wicket.request.mapper.parameter.PageParameters;
 
-import com.googlecode.wicket.jquery.core.Options;
-import com.googlecode.wicket.jquery.ui.form.datepicker.AjaxDatePicker;
+import org.wicketstuff.jquery.core.Options;
+import org.wicketstuff.jquery.ui.form.datepicker.AjaxDatePicker;
 import com.proit.modelo.CajaChica;
 import com.proit.modelo.Rol;
 import com.proit.modelo.Usuario;
@@ -166,9 +162,14 @@ public class CajaChicaPage extends FacturarOnLineBasePage {
 			private static final long serialVersionUID = 1L;
 
 			@Override
-			public void onClick(AjaxRequestTarget target) {
+			public void onClick(Optional<AjaxRequestTarget> target) {
 				((List<CajaChica>)CajaChicaPage.this.getDefaultModelObject()).add(new CajaChica());
-				target.add(container);
+                if (target.isPresent()) {
+                    // Refresh the target component via AJAX
+                    target.get().add(container);
+                } else {
+                    // Standard fallback request behavior (if needed)
+                }
 			}
 		});
 		
@@ -245,10 +246,15 @@ public class CajaChicaPage extends FacturarOnLineBasePage {
 					private static final long serialVersionUID = 1L;
 					
 					@Override
-					public void onClick(AjaxRequestTarget target) {
+					public void onClick(Optional<AjaxRequestTarget> target) {
 						CajaChica detalleSeleccionado = (CajaChica) getModelObject();
 						detalleSeleccionado.setBorrado(true);
-						target.add(container);
+                        if (target.isPresent()) {
+                            // Refresh the target component via AJAX
+                            target.get().add(container);
+                        } else {
+                            // Standard fallback request behavior (if needed)
+                        }
 					}
 				});
 				

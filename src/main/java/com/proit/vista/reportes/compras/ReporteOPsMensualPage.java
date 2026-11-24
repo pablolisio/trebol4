@@ -203,7 +203,7 @@ public class ReporteOPsMensualPage extends FacturarOnLineBasePage {
 			}
 		};
 		
-		mesesDataView.afterRender();
+		//mesesDataView.afterRender(); //TODO migracion, volver a poner
 		
 		double totalAnual = ordenPagoService.calculateSumTotalPagosAnual(añoSeleccionado);
 		String totalAnualStr = Utils.round2Decimals(totalAnual, locale);
