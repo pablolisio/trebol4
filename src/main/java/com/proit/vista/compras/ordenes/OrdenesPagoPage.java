@@ -117,7 +117,7 @@ public class OrdenesPagoPage extends FacturarOnLineBasePage {
 		
 		final AJAXDownload download = createAjaxDownload(fileName);
 		
-		AjaxEventBehavior event = new AjaxEventBehavior("onload") {
+		AjaxEventBehavior event = new AjaxEventBehavior("pageshow") {
 			private static final long serialVersionUID = 1L;
 			@Override
 		    protected void onEvent(final AjaxRequestTarget target) {
