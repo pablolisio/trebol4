@@ -6,17 +6,15 @@ import java.io.IOException;
 import java.io.InputStream;
 import java.io.OutputStream;
 import java.io.Serializable;
+import java.util.HashMap;
+import java.util.Map;
 
-import org.apache.log4j.Logger;
 import org.apache.wicket.RuntimeConfigurationType;
-import org.jxls.common.Context;
-import org.jxls.util.JxlsHelper;
+import org.jxls.transform.poi.JxlsPoiTemplateFillerBuilder;
 
 
 public class ExcelGeneratorPosicion implements Serializable{
 	private static final long serialVersionUID = 1L;
-	
-	protected static Logger log = Logger.getLogger(ExcelGeneratorPosicion.class.getName());
 	
 	private String excelPathGenerated;
 	private String excelPathTemplate;	
@@ -44,32 +42,35 @@ public class ExcelGeneratorPosicion implements Serializable{
 			double sueldosAportesRetirosAdic, double totalCreditosTomados,
 			double otrosGastosMensuales, double ivaAPagar, double otrosDeudor) {
 		
-		try {
-			String excelName = getFileName();
-			InputStream is = new FileInputStream(excelPathTemplate);			
-			OutputStream os = new FileOutputStream(excelPathGenerated + excelName);
-            Context context = new Context();
-            context.putVar("fecha", fecha);
-            context.putVar("totalVentasXCobrarSinIVA", totalVentasXCobrarSinIVA);
-            context.putVar("pendientesFacturacionSinIVA", pendientesFacturacionSinIVA);
-            context.putVar("saldoBancoCitibank", saldoBancoCitibank);
-            context.putVar("saldoBancoSantander", saldoBancoSantander);
-            context.putVar("saldoBancoCiudad", saldoBancoCiudad);
-            context.putVar("chequesCartera", chequesCartera);
-            context.putVar("otrosAcreedor", otrosAcreedor);
-            context.putVar("totalCostosAPagarEventosConIVA", totalCostosAPagarEventosConIVA);
-            context.putVar("solicitudesPagoSinProcesarConIVA", solicitudesPagoSinProcesarConIVA);
-            context.putVar("facturasProvPendientesPagoConIVA", facturasProvPendientesPagoConIVA);
-            context.putVar("chequesEmitidosDiferidos", chequesEmitidosDiferidos);
-            context.putVar("tarjetasCredito", tarjetasCredito);
-            context.putVar("sueldosAportesRetirosAdic", sueldosAportesRetirosAdic);
-            context.putVar("totalCreditosTomados", totalCreditosTomados);
-            context.putVar("otrosGastosMensuales", otrosGastosMensuales);
-            context.putVar("ivaAPagar", ivaAPagar);
-            context.putVar("otrosDeudor", otrosDeudor);
-            JxlsHelper.getInstance().processTemplate(is, os, context);
+		
+		String excelName = getFileName();
+        try (InputStream is = new FileInputStream(excelPathTemplate);
+                 OutputStream os = new FileOutputStream(excelPathGenerated + excelName)) {
+            Map<String, Object> data = new HashMap<>();
+            data.put("fecha", fecha);
+            data.put("totalVentasXCobrarSinIVA", totalVentasXCobrarSinIVA);
+            data.put("pendientesFacturacionSinIVA", pendientesFacturacionSinIVA);
+            data.put("saldoBancoCitibank", saldoBancoCitibank);
+            data.put("saldoBancoSantander", saldoBancoSantander);
+            data.put("saldoBancoCiudad", saldoBancoCiudad);
+            data.put("chequesCartera", chequesCartera);
+            data.put("otrosAcreedor", otrosAcreedor);
+            data.put("totalCostosAPagarEventosConIVA", totalCostosAPagarEventosConIVA);
+            data.put("solicitudesPagoSinProcesarConIVA", solicitudesPagoSinProcesarConIVA);
+            data.put("facturasProvPendientesPagoConIVA", facturasProvPendientesPagoConIVA);
+            data.put("chequesEmitidosDiferidos", chequesEmitidosDiferidos);
+            data.put("tarjetasCredito", tarjetasCredito);
+            data.put("sueldosAportesRetirosAdic", sueldosAportesRetirosAdic);
+            data.put("totalCreditosTomados", totalCreditosTomados);
+            data.put("otrosGastosMensuales", otrosGastosMensuales);
+            data.put("ivaAPagar", ivaAPagar);
+            data.put("otrosDeudor", otrosDeudor);
+            JxlsPoiTemplateFillerBuilder.newInstance()
+                    .withTemplate(is)
+                    .build()
+                    .fill(data, () -> os);
 	    } catch (IOException e) {
-	    	log.error(e.getMessage(), e);
+            e.printStackTrace();
 			return true;
 		}
 		return false;

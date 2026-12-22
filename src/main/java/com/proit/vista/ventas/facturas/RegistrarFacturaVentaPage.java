@@ -4,7 +4,6 @@ import java.text.DateFormat;
 import java.text.SimpleDateFormat;
 import java.util.*;
 
-import org.apache.log4j.Logger;
 import org.apache.wicket.AttributeModifier;
 import org.apache.wicket.ajax.AjaxRequestTarget;
 import org.apache.wicket.ajax.form.AjaxFormComponentUpdatingBehavior;
@@ -57,8 +56,6 @@ import com.proit.wicket.components.EventoSearchAutoCompleteTextField;
 @AuthorizeInstantiation({"Administrador","Desarrollador"})
 public class RegistrarFacturaVentaPage extends FacturarOnLineBasePage {
 	private static final long serialVersionUID = 1L;
-	
-	protected static Logger log = Logger.getLogger(RegistrarFacturaVentaPage.class.getName());
 
 	private ClienteService clienteService;
 	
@@ -514,7 +511,7 @@ public class RegistrarFacturaVentaPage extends FacturarOnLineBasePage {
 				try {
 					facturaVentaService.createOrUpdateFacturaVenta(facturaVenta, nroFacturaVentaSinPrefijo);
 				} catch(Exception e) {
-					log.error(e.getMessage(), e);
+					e.printStackTrace();
 					textoPorPantalla = "La Factura Venta " + (!facturaVenta.getTipoFactura().isTipoN()&&!facturaVenta.getTipoFactura().isNotaCreditoN()?nroFacturaVentaFinal:"") + " no pudo ser creada correctamente. Por favor, vuelva a intentarlo.";
 					resultado = "ERROR";
 				}

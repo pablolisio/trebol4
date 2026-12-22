@@ -5,7 +5,6 @@ import java.text.SimpleDateFormat;
 import java.util.Calendar;
 import java.util.Date;
 
-import org.apache.log4j.Logger;
 import org.apache.wicket.AttributeModifier;
 import org.apache.wicket.ajax.AjaxEventBehavior;
 import org.apache.wicket.ajax.AjaxRequestTarget;
@@ -48,9 +47,7 @@ import com.proit.wicket.dataproviders.FacturaOrdenPagoDataProvider;
 @AuthorizeInstantiation({"Administrador","Solo Lectura","Desarrollador"})
 public class OrdenesPagoPage extends FacturarOnLineBasePage {
 	private static final long serialVersionUID = 1L;
-	
-	protected static Logger log = Logger.getLogger(OrdenesPagoPage.class.getName());
-	
+
 	private static final int RESULTADOS_POR_PAGINA = 10;
 	
 	private OrdenPagoService ordenPagoService;
@@ -242,7 +239,7 @@ public class OrdenesPagoPage extends FacturarOnLineBasePage {
 							}
 							crearAlerta(textoPorPantalla, !fueBorrada , false);
 						} catch(Exception e) {
-							log.error(e.getMessage(), e);
+							e.printStackTrace();
 							String textoPorPantalla = "La Orden de Pago " + facturaOrdenPagoSeleccionada.getOrdenPago().getNro() + " no pudo ser eliminada correctamente. Por favor, vuelva a intentarlo.";
 							crearAlerta(textoPorPantalla, true, false);
 						}

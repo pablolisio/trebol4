@@ -10,19 +10,17 @@ import java.text.DateFormat;
 import java.text.SimpleDateFormat;
 import java.util.ArrayList;
 import java.util.Calendar;
+import java.util.HashMap;
+import java.util.Map;
 
-import org.apache.log4j.Logger;
 import org.apache.wicket.RuntimeConfigurationType;
-import org.jxls.common.Context;
-import org.jxls.util.JxlsHelper;
 
 import com.proit.modelo.auxiliar.ReporteDeudaCliente;
+import org.jxls.transform.poi.JxlsPoiTemplateFillerBuilder;
 
 public class ExcelGeneratorDeudasPorCliente implements Serializable{
 	private static final long serialVersionUID = 1L;
-	
-	protected static Logger log = Logger.getLogger(ExcelGeneratorDeudasPorCliente.class.getName());
-	
+		
 	private String excelPathGenerated;
 	private String excelPathTemplate;
 	
@@ -39,22 +37,24 @@ public class ExcelGeneratorDeudasPorCliente implements Serializable{
 	}
 
 	public boolean generarExcel(ArrayList<ReporteDeudaCliente> listaReporteDeudaCliente) {
-		try {
-			InputStream is = new FileInputStream(excelPathTemplate);			
-			OutputStream os = new FileOutputStream(excelPathGenerated + getFileName());
-            Context context = new Context();
+        try (InputStream is = new FileInputStream(excelPathTemplate);
+             OutputStream os = new FileOutputStream(excelPathGenerated + getFileName())) {
+            Map<String, Object> data = new HashMap<>();
             Calendar anioAnterior = Calendar.getInstance();
     		anioAnterior.add(Calendar.YEAR, -1);
     		Calendar anioActual = Calendar.getInstance();
     		DateFormat anioDateFormat = new SimpleDateFormat("yyyy");
-    		context.putVar("anioAnterior", anioDateFormat.format(anioAnterior.getTime()));
-    		context.putVar("anioActual", anioDateFormat.format(anioActual.getTime()));
+    		data.put("anioAnterior", anioDateFormat.format(anioAnterior.getTime()));
+    		data.put("anioActual", anioDateFormat.format(anioActual.getTime()));
     		
-            context.putVar("listado", listaReporteDeudaCliente);
-            context.putVar("titulo", "Deudas por cliente");
-            JxlsHelper.getInstance().processTemplate(is, os, context);
+            data.put("listado", listaReporteDeudaCliente);
+            data.put("titulo", "Deudas por cliente");
+            JxlsPoiTemplateFillerBuilder.newInstance()
+                    .withTemplate(is)
+                    .build()
+                    .fill(data, () -> os);
 	    } catch (IOException e) {
-	    	log.error(e.getMessage(), e);
+            e.printStackTrace();
 			return true;
 		}
 		return false;

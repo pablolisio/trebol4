@@ -1,6 +1,5 @@
 package com.proit.vista.compras.solicitudes.conversion;
 
-import org.apache.log4j.Logger;
 import org.apache.wicket.authroles.authorization.strategies.role.annotations.AuthorizeInstantiation;
 import org.apache.wicket.markup.html.WebPage;
 import org.apache.wicket.markup.html.form.Button;
@@ -28,8 +27,6 @@ import com.proit.vista.compras.solicitudes.SolicitudesPagoPage;
 @AuthorizeInstantiation({"Administrador","Desarrollador"})
 public class ConvertirAOPPage1 extends FacturarOnLineBasePage {
 	private static final long serialVersionUID = 1L;
-	
-	protected static Logger log = Logger.getLogger(ConvertirAOPPage1.class.getName());
 	
 	private ProveedorService proveedorService;
 	
@@ -217,7 +214,7 @@ public class ConvertirAOPPage1 extends FacturarOnLineBasePage {
 			solicitudPagoService.createOrUpdateSolicitudConProveedor(solicitudPago, proveedor);
 			solicitudPagoService.actualizarProveedorEnRestoSolicitudes(proveedor, solicitudPago.getNro());
 		} catch(Exception e) {
-			log.error(e.getMessage(), e);
+			e.printStackTrace();
 			textoPorPantalla = "El proveedor '" + proveedor.getRazonSocial() + "' no pudo ser creado correctamente. Por favor, vuelva a intentarlo.";
 			resultado = "ERROR";
 		}

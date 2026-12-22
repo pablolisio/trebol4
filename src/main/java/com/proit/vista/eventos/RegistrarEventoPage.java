@@ -2,7 +2,6 @@ package com.proit.vista.eventos;
 
 import java.util.Date;
 
-import org.apache.log4j.Logger;
 import org.apache.wicket.ajax.AjaxRequestTarget;
 import org.apache.wicket.ajax.form.AjaxFormComponentUpdatingBehavior;
 import org.apache.wicket.authroles.authorization.strategies.role.annotations.AuthorizeInstantiation;
@@ -33,8 +32,6 @@ import com.proit.wicket.components.CustomTextFieldDouble;
 @AuthorizeInstantiation({"Desarrollador", "Solicitante Facturas Ventas"})
 public class RegistrarEventoPage extends FacturarOnLineBasePage {
 	private static final long serialVersionUID = 1L;
-	
-	protected static Logger log = Logger.getLogger(RegistrarEventoPage.class.getName());
 	
 	private EventoService eventoService;
 	
@@ -210,7 +207,7 @@ public class RegistrarEventoPage extends FacturarOnLineBasePage {
 					}
 					
 				} catch(Exception e) {
-					log.error(e.getMessage(), e);
+					e.printStackTrace();
 					textoPorPantalla = "El evento " + evento.getNombreConCliente() + " no pudo ser " + (esEditar ? "editado " : "creado ") + "correctamente. Por favor, vuelva a intentarlo.";
 					resultado = "ERROR";
 				}

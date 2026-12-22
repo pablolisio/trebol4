@@ -7,7 +7,6 @@ import java.util.Calendar;
 import java.util.Date;
 import java.util.Locale;
 
-import org.apache.log4j.Logger;
 import org.apache.wicket.AttributeModifier;
 import org.apache.wicket.ajax.AjaxRequestTarget;
 import org.apache.wicket.ajax.form.AjaxFormComponentUpdatingBehavior;
@@ -47,8 +46,6 @@ import com.proit.wicket.dataproviders.FacturasVentaDataProvider;
 @AuthorizeInstantiation({"Administrador","Solo Lectura","Desarrollador"})
 public class FacturasVentasPage extends FacturarOnLineBasePage {
 	private static final long serialVersionUID = 1L;
-	
-	protected static Logger log = Logger.getLogger(FacturasVentasPage.class.getName());
 	
 	private static final int RESULTADOS_POR_PAGINA = 10;
 	
@@ -235,7 +232,7 @@ public class FacturasVentasPage extends FacturarOnLineBasePage {
 							}							
 							crearAlerta(textoPorPantalla, !whereIsUsed.isEmpty() , false);
 						} catch(Exception e) {
-							log.error(e.getMessage(), e);
+							e.printStackTrace();
 							String textoPorPantalla = "La Factura " + facturaSeleccionada.getNro() + " no pudo ser eliminada correctamente. Por favor, vuelva a intentarlo.";
 							crearAlerta(textoPorPantalla, true, false);
 						}

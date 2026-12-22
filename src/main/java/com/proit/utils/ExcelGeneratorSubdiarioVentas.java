@@ -10,19 +10,17 @@ import java.text.DateFormat;
 import java.text.SimpleDateFormat;
 import java.util.ArrayList;
 import java.util.Calendar;
+import java.util.HashMap;
+import java.util.Map;
 
-import org.apache.log4j.Logger;
 import org.apache.wicket.RuntimeConfigurationType;
-import org.jxls.common.Context;
-import org.jxls.util.JxlsHelper;
 
 import com.proit.modelo.auxiliar.FacturaVentaExcel;
 import com.proit.modelo.ventas.FacturaVenta;
+import org.jxls.transform.poi.JxlsPoiTemplateFillerBuilder;
 
 public class ExcelGeneratorSubdiarioVentas implements Serializable{
 	private static final long serialVersionUID = 1L;
-	
-	protected static Logger log = Logger.getLogger(ExcelGeneratorSubdiarioVentas.class.getName());
 	
 	private String excelPathGenerated;
 	private String excelPathTemplate;
@@ -47,10 +45,9 @@ public class ExcelGeneratorSubdiarioVentas implements Serializable{
 			listaFacturasExcel.add(facturaExcel);
 		}
 
-		try {
-			InputStream is = new FileInputStream(excelPathTemplate);			
-			OutputStream os = new FileOutputStream(excelPathGenerated + getFileName());
-            Context context = new Context();
+        try (InputStream is = new FileInputStream(excelPathTemplate);
+             OutputStream os = new FileOutputStream(excelPathGenerated + getFileName())) {
+            Map<String, Object> data = new HashMap<>();
             DateFormat añoDateFormat = new SimpleDateFormat("yyyy");
     		DateFormat mesDateFormat = new SimpleDateFormat("MM");
     		String fecha = añoDateFormat.format(año.getTime());
@@ -59,11 +56,14 @@ public class ExcelGeneratorSubdiarioVentas implements Serializable{
     		} else {
     			fecha = "Todo " + fecha;
     		}
-            context.putVar("facturas", listaFacturasExcel);
-            context.putVar("titulo", "Subdiario Ventas - " + fecha);
-            JxlsHelper.getInstance().processTemplate(is, os, context);
+            data.put("facturas", listaFacturasExcel);
+            data.put("titulo", "Subdiario Ventas - " + fecha);
+            JxlsPoiTemplateFillerBuilder.newInstance()
+                    .withTemplate(is)
+                    .build()
+                    .fill(data, () -> os);
 	    } catch (IOException e) {
-	    	log.error(e.getMessage(), e);
+            e.printStackTrace();
 			return true;
 		}
 		return false;

@@ -1,6 +1,5 @@
 package com.proit.vista.compras.proveedores;
 
-import org.apache.log4j.Logger;
 import org.apache.wicket.AttributeModifier;
 import org.apache.wicket.ajax.markup.html.navigation.paging.AjaxPagingNavigator;
 import org.apache.wicket.authroles.authorization.strategies.role.annotations.AuthorizeInstantiation;
@@ -23,8 +22,6 @@ import com.proit.wicket.dataproviders.CobrosAlternativosDataProvider;
 @AuthorizeInstantiation({"Administrador","Desarrollador"})
 public class CobrosAlternativosPage extends FacturarOnLineBasePage {
 	private static final long serialVersionUID = 1L;
-	
-	protected static Logger log = Logger.getLogger(CobrosAlternativosPage.class.getName());
 	
 	private static final int RESULTADOS_POR_PAGINA = 5;
 	
@@ -115,7 +112,7 @@ public class CobrosAlternativosPage extends FacturarOnLineBasePage {
 							String textoPorPantalla = "El cobro alternativo "+cobroAlternativoSeleccionado.getTitular() + " ha sido eliminado.";
 							crearAlerta(textoPorPantalla, false, false);
 						} catch(Exception e) {
-							log.error(e.getMessage(), e);
+							e.printStackTrace();
 							String textoPorPantalla = "El cobro alternativo " + cobroAlternativoSeleccionado.getTitular() + " no pudo ser eliminado correctamente. Por favor, vuelva a intentarlo.";
 							crearAlerta(textoPorPantalla, true, false);
 						}

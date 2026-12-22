@@ -2,12 +2,8 @@ package com.proit.utils;
 
 import java.io.Serializable;
 
-import org.apache.log4j.Logger;
-
 public class GeneralValidator implements Serializable{
 	private static final long serialVersionUID = 1L;
-	
-	protected static Logger log = Logger.getLogger(GeneralValidator.class.getName());
 
 	/**
 	 * Ejemplo formato de entrada para que sea valido: 23-12345678-2
@@ -34,7 +30,7 @@ public class GeneralValidator implements Serializable{
 				return false;
 			}
 		} catch(Exception e){
-			log.error(e.getMessage(), e);
+			e.printStackTrace();
 			return false;
 		}
 		//return cuitCuilpasaValidacionExtra(cuitCuil);
@@ -80,7 +76,7 @@ public class GeneralValidator implements Serializable{
 			}
 			
 		} catch(Exception e){
-			log.error(e.getMessage(), e);
+            e.printStackTrace();
 			return false;
 		}
 		return true;

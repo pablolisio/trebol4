@@ -1,6 +1,5 @@
 package com.proit.vista.compras.proveedores;
 
-import org.apache.log4j.Logger;
 import org.apache.wicket.AttributeModifier;
 import org.apache.wicket.ajax.AjaxRequestTarget;
 import org.apache.wicket.ajax.markup.html.form.AjaxButton;
@@ -29,8 +28,6 @@ import com.proit.wicket.dataproviders.ProveedoresDataProvider;
 @AuthorizeInstantiation({"Administrador","Solo Lectura","Desarrollador"})
 public class ProveedoresPage extends FacturarOnLineBasePage {
 	private static final long serialVersionUID = 1L;
-	
-	protected static Logger log = Logger.getLogger(ProveedoresPage.class.getName());
 	
 	private static final int RESULTADOS_POR_PAGINA = 10;
 	
@@ -176,7 +173,7 @@ public class ProveedoresPage extends FacturarOnLineBasePage {
 							crearAlerta(textoPorPantalla, !whereIsUsed.isEmpty(), false);
 							
 						} catch(Exception e) {
-							log.error(e.getMessage(), e);
+							e.printStackTrace();
 							String textoPorPantalla = "El proveedor " + proveedorSeleccionado.getRazonSocial() + " no pudo ser eliminado correctamente. Por favor, vuelva a intentarlo.";
 							crearAlerta(textoPorPantalla, true, false);
 						}

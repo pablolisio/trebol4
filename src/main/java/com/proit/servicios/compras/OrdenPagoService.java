@@ -10,7 +10,6 @@ import java.util.Date;
 import java.util.Iterator;
 import java.util.List;
 
-import org.apache.log4j.Logger;
 import org.hibernate.Criteria;
 import org.hibernate.Query;
 import org.hibernate.Session;
@@ -36,8 +35,6 @@ import com.proit.wicket.FacturarOnLineAuthenticatedWebApplication;
 public class OrdenPagoService extends GenericService<OrdenPago> implements Serializable {
 
 	private static final long serialVersionUID = 1L;
-	
-	protected static Logger log = Logger.getLogger(OrdenPagoService.class.getName());
 	
 	public OrdenPagoService() {
 		super(OrdenPago.class);
@@ -310,7 +307,7 @@ public class OrdenPagoService extends GenericService<OrdenPago> implements Seria
 			//Finalmente elimino la OP. Para cualquier tipo de OP
 			super.delete(ordenPago.getId());
 		} catch (Exception e) {
-			log.error(e.getMessage(), e);
+			e.printStackTrace();
 			return false;
 		}
 		

@@ -1,6 +1,5 @@
 package com.proit.vista.config;
 
-import org.apache.log4j.Logger;
 import org.apache.wicket.authroles.authorization.strategies.role.annotations.AuthorizeInstantiation;
 import org.apache.wicket.markup.html.form.CheckBox;
 import org.apache.wicket.markup.html.form.Form;
@@ -17,8 +16,6 @@ import com.proit.vista.base.FacturarOnLineBasePage;
 @AuthorizeInstantiation("Desarrollador")
 public class ConfigPage extends FacturarOnLineBasePage {
 	private static final long serialVersionUID = 1L;
-	
-	protected static Logger log = Logger.getLogger(ConfigPage.class.getName());
 	
 	private ConfigService configService;
 	
@@ -56,7 +53,7 @@ public class ConfigPage extends FacturarOnLineBasePage {
 				try {
 					configService.createOrUpdate(config);
 				} catch(Exception e) {
-					log.error(e.getMessage(), e);
+					e.printStackTrace();
 					textoPorPantalla = "La configuración no pudo ser editada correctamente. Por favor, vuelva a intentarlo.";
 					resultado = "ERROR";
 				}

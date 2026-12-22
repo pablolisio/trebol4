@@ -4,7 +4,6 @@ import java.util.Calendar;
 import java.util.Date;
 import java.util.List;
 
-import org.apache.log4j.Logger;
 import org.apache.wicket.ajax.AjaxRequestTarget;
 import org.apache.wicket.ajax.form.AjaxFormComponentUpdatingBehavior;
 import org.apache.wicket.ajax.markup.html.AjaxLink;
@@ -50,8 +49,6 @@ import com.proit.wicket.components.ProveedorSearchAutoCompleteTextField;
 @AuthorizeInstantiation({"Administrador","Desarrollador"})
 public class ConvertirAOPPage2  extends FacturarOnLineBasePage {
 	private static final long serialVersionUID = 1L;
-	
-	protected static Logger log = Logger.getLogger(ConvertirAOPPage2.class.getName());
 	
 	private boolean guardarYContinuar = false;
 	
@@ -303,7 +300,7 @@ public class ConvertirAOPPage2  extends FacturarOnLineBasePage {
 					}
 					
 				} catch(Exception e) {
-					log.error(e.getMessage(), e);
+					e.printStackTrace();
 					textoPorPantalla = "La factura " + facturaCompra.getNro() + " no pudo ser creada correctamente. Por favor, vuelva a intentarlo.";
 					resultado = "ERROR";
 				}

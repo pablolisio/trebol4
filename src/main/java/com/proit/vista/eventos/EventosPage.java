@@ -4,7 +4,6 @@ import java.text.DateFormat;
 import java.text.SimpleDateFormat;
 import java.util.Locale;
 
-import org.apache.log4j.Logger;
 import org.apache.wicket.AttributeModifier;
 import org.apache.wicket.ajax.AjaxRequestTarget;
 import org.apache.wicket.ajax.form.AjaxFormComponentUpdatingBehavior;
@@ -38,9 +37,7 @@ import com.proit.wicket.dataproviders.EventosDataProvider;
 @AuthorizeInstantiation({"Desarrollador", "Solicitante Facturas Ventas"})
 public class EventosPage extends FacturarOnLineBasePage {
 	private static final long serialVersionUID = 1L;
-	
-	protected static Logger log = Logger.getLogger(EventosPage.class.getName());
-	
+
 	private static final int RESULTADOS_POR_PAGINA = 10;
 		
 	private EventoService eventoService;
@@ -243,7 +240,7 @@ public class EventosPage extends FacturarOnLineBasePage {
 							crearAlerta(textoPorPantalla, !whereIsUsed.isEmpty(), false);
 							
 						} catch(Exception e) {
-							log.error(e.getMessage(), e);
+							e.printStackTrace();
 							String textoPorPantalla = "El evento " + eventoSeleccionado.getNombreConCliente()+ " no pudo ser eliminado correctamente. Por favor, vuelva a intentarlo.";
 							crearAlerta(textoPorPantalla, true, false);
 						}

@@ -1,6 +1,5 @@
 package com.proit.vista.bancos;
 
-import org.apache.log4j.Logger;
 import org.apache.wicket.authroles.authorization.strategies.role.annotations.AuthorizeInstantiation;
 import org.apache.wicket.markup.html.form.Form;
 import org.apache.wicket.markup.html.form.TextField;
@@ -18,8 +17,6 @@ import com.proit.vista.base.FacturarOnLineBasePage;
 @AuthorizeInstantiation({"Administrador","Desarrollador"})
 public class RegistrarBancoPage extends FacturarOnLineBasePage {
 	private static final long serialVersionUID = 1L;
-	
-	protected static Logger log = Logger.getLogger(RegistrarBancoPage.class.getName());
 	
 	private BancoService bancoService;
 	
@@ -83,7 +80,7 @@ public class RegistrarBancoPage extends FacturarOnLineBasePage {
 				try {
 					bancoService.createOrUpdate(banco);
 				} catch(Exception e) {
-					log.error(e.getMessage(), e);
+					e.printStackTrace();
 					textoPorPantalla = "El banco " + banco.getNombre() + " no pudo ser " + (esEditar ? "editado " : "creado ") + "correctamente. Por favor, vuelva a intentarlo.";
 					resultado = "ERROR";
 				}

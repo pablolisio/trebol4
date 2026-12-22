@@ -8,23 +8,17 @@ import java.io.OutputStream;
 import java.io.Serializable;
 import java.text.DateFormat;
 import java.text.SimpleDateFormat;
-import java.util.ArrayList;
-import java.util.Date;
-import java.util.List;
+import java.util.*;
 
-import org.apache.log4j.Logger;
 import org.apache.wicket.RuntimeConfigurationType;
-import org.jxls.common.Context;
-import org.jxls.util.JxlsHelper;
 
 import com.proit.modelo.auxiliar.ReporteTotalEvento;
 import com.proit.modelo.auxiliar.ReporteTotalEventoExcel;
+import org.jxls.transform.poi.JxlsPoiTemplateFillerBuilder;
 
 public class ExcelGeneratorTotalesPorEvento implements Serializable{
 	private static final long serialVersionUID = 1L;
-	
-	protected static Logger log = Logger.getLogger(ExcelGeneratorTotalesPorEvento.class.getName());
-	
+		
 	private String excelPathGenerated;
 	private String excelPathTemplate;
 	
@@ -48,14 +42,16 @@ public class ExcelGeneratorTotalesPorEvento implements Serializable{
 			listaReporteTotalEventoExcel.add(reporteTotalEventoExcel);
 		}
 
-		try {
-			InputStream is = new FileInputStream(excelPathTemplate);			
-			OutputStream os = new FileOutputStream(excelPathGenerated + excelName);
-            Context context = new Context();
-            context.putVar("eventos", listaReporteTotalEventoExcel);
-            JxlsHelper.getInstance().processTemplate(is, os, context);
+        try (InputStream is = new FileInputStream(excelPathTemplate);
+             OutputStream os = new FileOutputStream(excelPathGenerated + excelName)) {
+            Map<String, Object> data = new HashMap<>();
+            data.put("eventos", listaReporteTotalEventoExcel);
+            JxlsPoiTemplateFillerBuilder.newInstance()
+                    .withTemplate(is)
+                    .build()
+                    .fill(data, () -> os);
 	    } catch (IOException e) {
-	    	log.error(e.getMessage(), e);
+            e.printStackTrace();
 			return true;
 		}
 		return false;

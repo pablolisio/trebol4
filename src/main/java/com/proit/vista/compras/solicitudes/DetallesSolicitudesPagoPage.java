@@ -9,7 +9,6 @@ import java.util.Iterator;
 import java.util.List;
 import java.util.Locale;
 
-import org.apache.log4j.Logger;
 import org.apache.wicket.authroles.authorization.strategies.role.annotations.AuthorizeInstantiation;
 import org.apache.wicket.markup.ComponentTag;
 import org.apache.wicket.markup.html.WebMarkupContainer;
@@ -39,8 +38,6 @@ import com.proit.wicket.FacturarOnLineAuthenticatedWebSession;
 @AuthorizeInstantiation({"Administrador","Solicitante Pagos","Desarrollador","Editor Solicitudes Factura"})
 public class DetallesSolicitudesPagoPage extends FacturarOnLineBasePage {
 	private static final long serialVersionUID = 1L;
-	
-	protected static Logger log = Logger.getLogger(DetallesSolicitudesPagoPage.class.getName());
 	
 	private SolicitudPagoService solicitudPagoService;
 	private SolicitudPago solicitudPago;
@@ -153,7 +150,7 @@ public class DetallesSolicitudesPagoPage extends FacturarOnLineBasePage {
 						resultado = "ERROR";
 					}
 				} catch(Exception e) {
-					log.error(e.getMessage(), e);
+					e.printStackTrace();
 					textoPorPantalla = "La Solicitud de Pago" + solicitudPago.getNro() + " no ha sido eliminada correctamente. Por favor, vuelva a intentarlo.";
 					resultado = "ERROR";
 				}

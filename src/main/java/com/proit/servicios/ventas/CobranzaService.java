@@ -9,7 +9,6 @@ import java.util.Calendar;
 import java.util.Iterator;
 import java.util.List;
 
-import org.apache.log4j.Logger;
 import org.hibernate.Criteria;
 import org.hibernate.Query;
 import org.hibernate.Session;
@@ -30,9 +29,7 @@ import com.proit.wicket.FacturarOnLineAuthenticatedWebApplication;
 public class CobranzaService extends GenericService<Cobranza> implements Serializable {
 
 	private static final long serialVersionUID = 1L;
-	
-	protected static Logger log = Logger.getLogger(CobranzaService.class.getName());
-	
+
 	public CobranzaService() {
 		super(Cobranza.class);
 	}
@@ -149,7 +146,7 @@ public class CobranzaService extends GenericService<Cobranza> implements Seriali
 			//Finalmente elimino la Cobranza.
 			super.delete(cobranza.getId());
 		} catch (Exception e) {
-			log.error(e.getMessage(), e);
+			e.printStackTrace();
 			return false;
 		}
 		

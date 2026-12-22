@@ -10,20 +10,18 @@ import java.text.DateFormat;
 import java.text.SimpleDateFormat;
 import java.util.ArrayList;
 import java.util.Calendar;
+import java.util.HashMap;
+import java.util.Map;
 
-import org.apache.log4j.Logger;
 import org.apache.wicket.RuntimeConfigurationType;
-import org.jxls.common.Context;
-import org.jxls.util.JxlsHelper;
 
 import com.proit.modelo.auxiliar.OrdenPagoExcel2;
 import com.proit.modelo.auxiliar.ReportePlanCuenta;
 import com.proit.modelo.compras.FacturaCompraOrdenPago;
+import org.jxls.transform.poi.JxlsPoiTemplateFillerBuilder;
 
 public class ExcelGeneratorPlanCuentasDetalle implements Serializable{
 	private static final long serialVersionUID = 1L;
-	
-	protected static Logger log = Logger.getLogger(ExcelGeneratorPlanCuentasDetalle.class.getName());
 	
 	private String excelPathGenerated;
 	private String excelPathTemplate;
@@ -51,18 +49,20 @@ public class ExcelGeneratorPlanCuentasDetalle implements Serializable{
 			listaOPExcel.add(ordenPagoExcel2);
 		}
 
-		try {			
-			InputStream is = new FileInputStream(excelPathTemplate);			
-			OutputStream os = new FileOutputStream(excelPathGenerated + fileName);
-            Context context = new Context();
+        try (InputStream is = new FileInputStream(excelPathTemplate);
+             OutputStream os = new FileOutputStream(excelPathGenerated + fileName)) {
+            Map<String, Object> data = new HashMap<>();
             DateFormat dateFormat = new SimpleDateFormat("MM/yyyy");
-            context.putVar("plan", reportePlanCuenta.getNombrePlanCuenta());
-            context.putVar("mes", dateFormat.format(mes.getTime()));
-            context.putVar("totalMensual", reportePlanCuenta.getTotal().doubleValue());
-            context.putVar("ops", listaOPExcel);
-            JxlsHelper.getInstance().processTemplate(is, os, context);
+            data.put("plan", reportePlanCuenta.getNombrePlanCuenta());
+            data.put("mes", dateFormat.format(mes.getTime()));
+            data.put("totalMensual", reportePlanCuenta.getTotal().doubleValue());
+            data.put("ops", listaOPExcel);
+            JxlsPoiTemplateFillerBuilder.newInstance()
+                    .withTemplate(is)
+                    .build()
+                    .fill(data, () -> os);
 	    } catch (IOException e) {
-	    	log.error(e.getMessage(), e);
+            e.printStackTrace();
 			return true;
 		}
 		return false;

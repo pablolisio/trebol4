@@ -5,7 +5,6 @@ import java.text.SimpleDateFormat;
 import java.util.Calendar;
 import java.util.Date;
 
-import org.apache.log4j.Logger;
 import org.apache.wicket.AttributeModifier;
 import org.apache.wicket.ajax.AjaxRequestTarget;
 import org.apache.wicket.ajax.form.AjaxFormComponentUpdatingBehavior;
@@ -43,8 +42,6 @@ import com.proit.wicket.dataproviders.FacturaVentaCobranzaDataProvider;
 @AuthorizeInstantiation({"Administrador","Desarrollador"})
 public class CobranzasPage extends FacturarOnLineBasePage {
 	private static final long serialVersionUID = 1L;
-	
-	protected static Logger log = Logger.getLogger(CobranzasPage.class.getName());
 	
 	private static final int RESULTADOS_POR_PAGINA = 10;
 	
@@ -215,7 +212,7 @@ public class CobranzasPage extends FacturarOnLineBasePage {
 							}
 							crearAlerta(textoPorPantalla, !fueBorrada , false);
 						} catch(Exception e) {
-							log.error(e.getMessage(), e);
+							e.printStackTrace();
 							String textoPorPantalla = "La Cobranza " + nroRec + " no pudo ser eliminada correctamente. Por favor, vuelva a intentarlo.";
 							crearAlerta(textoPorPantalla, true, false);
 						}

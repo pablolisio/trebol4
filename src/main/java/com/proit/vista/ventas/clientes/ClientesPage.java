@@ -1,6 +1,5 @@
 package com.proit.vista.ventas.clientes;
 
-import org.apache.log4j.Logger;
 import org.apache.wicket.AttributeModifier;
 import org.apache.wicket.ajax.AjaxRequestTarget;
 import org.apache.wicket.ajax.markup.html.form.AjaxButton;
@@ -27,8 +26,6 @@ import com.proit.wicket.dataproviders.ClientesDataProvider;
 @AuthorizeInstantiation({"Administrador","Solo Lectura","Desarrollador"})
 public class ClientesPage extends FacturarOnLineBasePage {
 	private static final long serialVersionUID = 1L;
-	
-	protected static Logger log = Logger.getLogger(ClientesPage.class.getName());
 	
 	private static final int RESULTADOS_POR_PAGINA = 10;
 
@@ -157,7 +154,7 @@ public class ClientesPage extends FacturarOnLineBasePage {
 							crearAlerta(textoPorPantalla, !whereIsUsed.isEmpty(), false);
 							
 						} catch(Exception e) {
-							log.error(e.getMessage(), e);
+							e.printStackTrace();
 							String textoPorPantalla = "El cliente " + clienteSeleccionado.getRazonSocial() + " no pudo ser eliminado correctamente. Por favor, vuelva a intentarlo.";
 							crearAlerta(textoPorPantalla, true, false);
 						}

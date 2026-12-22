@@ -3,7 +3,6 @@ package com.proit.vista.presupuesto;
 import java.util.Date;
 import java.util.List;
 
-import org.apache.log4j.Logger;
 import org.apache.wicket.ajax.AjaxRequestTarget;
 import org.apache.wicket.ajax.form.AjaxFormComponentUpdatingBehavior;
 import org.apache.wicket.authroles.authorization.strategies.role.annotations.AuthorizeInstantiation;
@@ -29,8 +28,6 @@ import com.proit.wicket.components.CustomTextFieldDouble;
 @AuthorizeInstantiation({"Administrador","Desarrollador"})
 public class RegistrarPresupuestoCustomPage extends FacturarOnLineBasePage {
 	private static final long serialVersionUID = 1L;
-	
-	protected static Logger log = Logger.getLogger(RegistrarPresupuestoCustomPage.class.getName());
 	
 	private PresupuestoCustomService presupuestoCustomService;
 	
@@ -125,7 +122,7 @@ public class RegistrarPresupuestoCustomPage extends FacturarOnLineBasePage {
 					presupuestoCustomService.createOrUpdate(presupuestoCustom);
 					
 				} catch(Exception e) {
-					log.error(e.getMessage(), e);
+					e.printStackTrace();
 					textoPorPantalla = "El presupuesto " + presupuestoCustom.getDetalle() + " no pudo ser " + (esEditar ? "editado " : "creado ") + "correctamente. Por favor, vuelva a intentarlo.";
 					resultado = "ERROR";
 				}

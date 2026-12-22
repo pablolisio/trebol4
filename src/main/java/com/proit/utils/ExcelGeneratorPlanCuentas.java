@@ -9,19 +9,17 @@ import java.io.Serializable;
 import java.text.DateFormat;
 import java.text.SimpleDateFormat;
 import java.util.Calendar;
+import java.util.HashMap;
 import java.util.List;
+import java.util.Map;
 
-import org.apache.log4j.Logger;
 import org.apache.wicket.RuntimeConfigurationType;
-import org.jxls.common.Context;
-import org.jxls.util.JxlsHelper;
 
 import com.proit.modelo.auxiliar.ReportePlanCuenta;
+import org.jxls.transform.poi.JxlsPoiTemplateFillerBuilder;
 
 public class ExcelGeneratorPlanCuentas implements Serializable{
 	private static final long serialVersionUID = 1L;
-	
-	protected static Logger log = Logger.getLogger(ExcelGeneratorPlanCuentas.class.getName());
 	
 	private String excelPathGenerated;
 	private String excelPathTemplate;
@@ -39,10 +37,9 @@ public class ExcelGeneratorPlanCuentas implements Serializable{
 	}
 
 	public boolean generarExcel(List<ReportePlanCuenta> listadoReportePlanCuenta, Calendar año, Calendar mes, double totalAnual) {
-		try {
-			InputStream is = new FileInputStream(excelPathTemplate);			
-			OutputStream os = new FileOutputStream(excelPathGenerated + getFileName());
-            Context context = new Context();
+        try (InputStream is = new FileInputStream(excelPathTemplate);
+             OutputStream os = new FileOutputStream(excelPathGenerated + getFileName())) {
+            Map<String, Object> data = new HashMap<>();
             DateFormat añoDateFormat = new SimpleDateFormat("yyyy");
     		DateFormat mesDateFormat = new SimpleDateFormat("MM");
     		String fecha = añoDateFormat.format(año.getTime());
@@ -51,12 +48,15 @@ public class ExcelGeneratorPlanCuentas implements Serializable{
     		} else {
     			fecha = "Todo " + fecha;
     		}
-            context.putVar("listado", listadoReportePlanCuenta); //Uso directamente el listado de ReportePlanCuenta en vez de crear una clase ReportePlanCuentaExcel
-            context.putVar("titulo", "Plan de Cuentas - " + fecha);
-            context.putVar("totalAnual", totalAnual);
-            JxlsHelper.getInstance().processTemplate(is, os, context);
+            data.put("listado", listadoReportePlanCuenta); //Uso directamente el listado de ReportePlanCuenta en vez de crear una clase ReportePlanCuentaExcel
+            data.put("titulo", "Plan de Cuentas - " + fecha);
+            data.put("totalAnual", totalAnual);
+            JxlsPoiTemplateFillerBuilder.newInstance()
+                    .withTemplate(is)
+                    .build()
+                    .fill(data, () -> os);
 	    } catch (IOException e) {
-	    	log.error(e.getMessage(), e);
+            e.printStackTrace();
 			return true;
 		}
 		return false;

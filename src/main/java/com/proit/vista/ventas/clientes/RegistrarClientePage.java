@@ -1,6 +1,5 @@
 package com.proit.vista.ventas.clientes;
 
-import org.apache.log4j.Logger;
 import org.apache.wicket.authroles.authorization.strategies.role.annotations.AuthorizeInstantiation;
 import org.apache.wicket.markup.html.WebPage;
 import org.apache.wicket.markup.html.form.Button;
@@ -24,8 +23,6 @@ import com.proit.vista.base.FacturarOnLineBasePage;
 @AuthorizeInstantiation({"Administrador","Desarrollador"})
 public class RegistrarClientePage extends FacturarOnLineBasePage {
 	private static final long serialVersionUID = 1L;
-	
-	protected static Logger log = Logger.getLogger(RegistrarClientePage.class.getName());
 	
 	private ClienteService clienteService;
 		
@@ -188,7 +185,7 @@ public class RegistrarClientePage extends FacturarOnLineBasePage {
 		try {
 			clienteService.createOrUpdate(cliente);
 		} catch(Exception e) {
-			log.error(e.getMessage(), e);
+			e.printStackTrace();
 			textoPorPantalla = "El cliente '" + cliente.getRazonSocial() + "' no pudo ser " + (esEditar ? "editado " : "creado ") + "correctamente. Por favor, vuelva a intentarlo.";
 			resultado = "ERROR";
 		}

@@ -2,7 +2,6 @@ package com.proit.vista.compras.solicitudes.spysf;
 
 import java.util.*;
 
-import org.apache.log4j.Logger;
 import org.apache.wicket.ajax.AjaxRequestTarget;
 import org.apache.wicket.ajax.form.AjaxFormComponentUpdatingBehavior;
 import org.apache.wicket.ajax.markup.html.AjaxFallbackLink;
@@ -47,8 +46,6 @@ import com.proit.wicket.components.EventoSearchAutoCompleteTextField;
 @AuthorizeInstantiation({"Administrador","Desarrollador","Solicitante Pagos"})
 public class RegistrarSolicitudPagoSPySFPage extends FacturarOnLineBasePage {
 	private static final long serialVersionUID = 1L;
-	
-	protected static Logger log = Logger.getLogger(RegistrarSolicitudPagoSPySFPage.class.getName());
 	
 	private AutoCompleteTextField<String> clienteSearchAutoComplete;
 	private AutoCompleteTextField<String> eventoSearchAutoComplete;
@@ -312,7 +309,7 @@ public class RegistrarSolicitudPagoSPySFPage extends FacturarOnLineBasePage {
 					textoPorPantalla = "La Solicitud de Pago " + nro + " ha sido creada.";
 					resultado = "OK";					
 				} catch(Exception e) {
-					log.error(e.getMessage(), e);
+					e.printStackTrace();
 					textoPorPantalla = "La Solicitud de Pago " + solicitudPago.getNro() + " no pudo ser creada correctamente. Por favor, vuelva a intentarlo.";
 					resultado = "ERROR";
 				}

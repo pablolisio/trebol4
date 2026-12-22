@@ -1,6 +1,5 @@
 package com.proit.vista.bancos;
 
-import org.apache.log4j.Logger;
 import org.apache.wicket.AttributeModifier;
 import org.apache.wicket.authroles.authorization.strategies.role.annotations.AuthorizeInstantiation;
 import org.apache.wicket.markup.ComponentTag;
@@ -21,9 +20,7 @@ import com.proit.wicket.dataproviders.BancosDataProvider;
 @AuthorizeInstantiation({"Administrador","Desarrollador"})
 public class BancosPage extends FacturarOnLineBasePage {
 	private static final long serialVersionUID = 1L;
-	
-	protected static Logger log = Logger.getLogger(BancosPage.class.getName());
-	
+
 	private BancoService bancoService;
 	
 	public BancosPage(final PageParameters parameters) {
@@ -125,7 +122,7 @@ public class BancosPage extends FacturarOnLineBasePage {
 							}
 							crearAlerta(textoPorPantalla, !whereIsUsed.isEmpty(), false);
 						} catch(Exception e) {
-							log.error(e.getMessage(), e);
+							e.printStackTrace();
 							String textoPorPantalla = "El banco " + bancoSeleccionado.getNombre()+ " no pudo ser eliminado correctamente. Por favor, vuelva a intentarlo.";
 							crearAlerta(textoPorPantalla, true, false);
 						}

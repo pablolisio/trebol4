@@ -2,7 +2,6 @@ package com.proit.vista.caja;
 
 import java.util.*;
 
-import org.apache.log4j.Logger;
 import org.apache.wicket.ajax.AjaxRequestTarget;
 import org.apache.wicket.ajax.form.AjaxFormComponentUpdatingBehavior;
 import org.apache.wicket.ajax.markup.html.AjaxFallbackLink;
@@ -36,9 +35,7 @@ import com.proit.wicket.components.CustomTextFieldDouble;
 @AuthorizeInstantiation({"Administrador","Desarrollador"})
 public class CajaChicaPage extends FacturarOnLineBasePage {
 	private static final long serialVersionUID = 1L;
-	
-	protected static Logger log = Logger.getLogger(CajaChicaPage.class.getName());
-	
+
 	private CajaChicaService cajaChicaService;
 	
 	private Calendar mesSeleccionado;
@@ -103,7 +100,7 @@ public class CajaChicaPage extends FacturarOnLineBasePage {
 						try {
 							cajaChicaService.createOrUpdate(cajaChica);
 						} catch(Exception e) {
-							log.error(e.getMessage(), e);
+							e.printStackTrace();
 							error = true;
 						}
 					}

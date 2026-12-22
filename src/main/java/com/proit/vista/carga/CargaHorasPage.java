@@ -2,7 +2,6 @@ package com.proit.vista.carga;
 
 import java.text.SimpleDateFormat;
 
-import org.apache.log4j.Logger;
 import org.apache.wicket.AttributeModifier;
 import org.apache.wicket.authroles.authorization.strategies.role.annotations.AuthorizeInstantiation;
 import org.apache.wicket.markup.html.WebMarkupContainer;
@@ -23,8 +22,6 @@ import com.proit.wicket.dataproviders.CargaHorasDataProvider;
 @AuthorizeInstantiation("Desarrollador")
 public class CargaHorasPage extends FacturarOnLineBasePage {
 	private static final long serialVersionUID = 1L;
-	
-	protected static Logger log = Logger.getLogger(CargaHorasPage.class.getName());
 	
 	private CargaHorasService cargaHorasService;
 	
@@ -90,7 +87,7 @@ public class CargaHorasPage extends FacturarOnLineBasePage {
 							String textoPorPantalla = "La carga " + cargaHorasSeleccionada.getDetalle() + " ha sido eliminada.";
 							crearAlerta(textoPorPantalla, false, false);
 						} catch(Exception e) {
-							log.error(e.getMessage(), e);
+							e.printStackTrace();
 							String textoPorPantalla = "La carga " + cargaHorasSeleccionada.getDetalle()+ " no pudo ser eliminada correctamente. Por favor, vuelva a intentarlo.";
 							crearAlerta(textoPorPantalla, true, false);
 						}

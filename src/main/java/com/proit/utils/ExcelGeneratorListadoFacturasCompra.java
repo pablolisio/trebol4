@@ -10,20 +10,18 @@ import java.text.DateFormat;
 import java.text.SimpleDateFormat;
 import java.util.ArrayList;
 import java.util.Date;
+import java.util.HashMap;
+import java.util.Map;
 
-import org.apache.log4j.Logger;
 import org.apache.wicket.RuntimeConfigurationType;
-import org.jxls.common.Context;
-import org.jxls.util.JxlsHelper;
 
 import com.proit.modelo.auxiliar.FacturaCompraExcel;
 import com.proit.modelo.compras.FacturaCompra;
+import org.jxls.transform.poi.JxlsPoiTemplateFillerBuilder;
 
 public class ExcelGeneratorListadoFacturasCompra implements Serializable{
 	private static final long serialVersionUID = 1L;
-	
-	protected static Logger log = Logger.getLogger(ExcelGeneratorListadoFacturasCompra.class.getName());
-	
+		
 	private String excelPathGenerated;
 	private String excelPathTemplate;
 	
@@ -53,17 +51,19 @@ public class ExcelGeneratorListadoFacturasCompra implements Serializable{
 			}
 		}
 
-		try {
-			InputStream is = new FileInputStream(excelPathTemplate);			
-			OutputStream os = new FileOutputStream(excelPathGenerated + excelName);
-            Context context = new Context();
-            context.putVar("facturas", listaFacturasExcel);
-            context.putVar("total", Utils.round(total,2));
-            context.putVar("pagado", Utils.round(totalPagado,2));
-            context.putVar("deuda", Utils.round(totalDeuda,2));
-            JxlsHelper.getInstance().processTemplate(is, os, context);
+        try (InputStream is = new FileInputStream(excelPathTemplate);
+             OutputStream os = new FileOutputStream(excelPathGenerated + excelName)) {
+            Map<String, Object> data = new HashMap<>();
+            data.put("facturas", listaFacturasExcel);
+            data.put("total", Utils.round(total,2));
+            data.put("pagado", Utils.round(totalPagado,2));
+            data.put("deuda", Utils.round(totalDeuda,2));
+            JxlsPoiTemplateFillerBuilder.newInstance()
+                    .withTemplate(is)
+                    .build()
+                    .fill(data, () -> os);
 	    } catch (IOException e) {
-	    	log.error(e.getMessage(), e);
+            e.printStackTrace();
 			return true;
 		}
 		return false;

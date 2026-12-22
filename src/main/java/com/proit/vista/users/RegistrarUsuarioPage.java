@@ -4,7 +4,6 @@ import java.util.ArrayList;
 import java.util.List;
 
 import org.apache.commons.codec.digest.DigestUtils;
-import org.apache.log4j.Logger;
 import org.apache.wicket.authroles.authorization.strategies.role.annotations.AuthorizeInstantiation;
 import org.apache.wicket.markup.html.WebMarkupContainer;
 import org.apache.wicket.markup.html.WebPage;
@@ -32,8 +31,6 @@ import com.proit.wicket.components.ListMultipleChoiceTransfer;
 @AuthorizeInstantiation({"Administrador","Desarrollador"})
 public class RegistrarUsuarioPage extends FacturarOnLineBasePage {
 	private static final long serialVersionUID = 1L;
-	
-	protected static Logger log = Logger.getLogger(RegistrarUsuarioPage.class.getName());
 	
 	private UsuarioService usuarioService;
 	
@@ -156,7 +153,7 @@ public class RegistrarUsuarioPage extends FacturarOnLineBasePage {
 					/*try {
 						usuarioService.sendEmailWithTokenAndPass(usuario.getEmail(), clave, usuario.getActivacion());
 					} catch (MessagingException e) {
-						log.error(e.getMessage(), e);
+						e.printStackTrace();
 						textoPorPantalla = "El usuario '" + usuario.getEmail() + "' no pudo ser creado correctamente. La casilla de email ingresada debe ser existente.";
 						resultado = "ERROR";
 					}*/
@@ -169,7 +166,7 @@ public class RegistrarUsuarioPage extends FacturarOnLineBasePage {
 						usuarioService.createOrUpdate(usuario);
 					}					
 				} catch(Exception e) {
-					log.error(e.getMessage(), e);
+					e.printStackTrace();
 					textoPorPantalla = "El usuario '" + usuario.getEmail() + "' no pudo ser " + (esEditar ? "editado " : "creado ") + "correctamente. Por favor, vuelva a intentarlo.";
 					resultado = "ERROR";
 				}

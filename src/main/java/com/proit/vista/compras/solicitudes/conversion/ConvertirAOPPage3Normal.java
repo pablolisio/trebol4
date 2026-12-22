@@ -4,7 +4,6 @@ import java.text.DateFormat;
 import java.text.SimpleDateFormat;
 import java.util.*;
 
-import org.apache.log4j.Logger;
 import org.apache.wicket.ajax.AjaxRequestTarget;
 import org.apache.wicket.ajax.form.AjaxFormComponentUpdatingBehavior;
 import org.apache.wicket.ajax.markup.html.AjaxFallbackLink;
@@ -59,8 +58,6 @@ import com.proit.wicket.components.EventoSearchAutoCompleteTextField;
 @AuthorizeInstantiation({"Administrador","Desarrollador"})
 public class ConvertirAOPPage3Normal extends ConvertirAOPPage3{
 	private static final long serialVersionUID = 1L;
-	
-	protected static Logger log = Logger.getLogger(ConvertirAOPPage3Normal.class.getName());
 	
 	private double importeParcial;
 	private WebMarkupContainer facturasContainer;
@@ -230,7 +227,7 @@ public class ConvertirAOPPage3Normal extends ConvertirAOPPage3{
 					String alias = solicitudPago.getProveedor().getCuentaBancaria()!=null?solicitudPago.getProveedor().getCuentaBancaria().getAlias():null;
 					error = excelGenerator.generarExcel(ordenPago, solicitudPago.getProveedor().getRazonSocialConCUIT(), CBU, alias, locale);
 				} catch(Exception e) {
-					log.error(e.getMessage(), e);
+					e.printStackTrace();
 					error = true;
 				}
 				

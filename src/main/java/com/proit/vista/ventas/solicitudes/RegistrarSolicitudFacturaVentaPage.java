@@ -2,7 +2,6 @@ package com.proit.vista.ventas.solicitudes;
 
 import java.util.*;
 
-import org.apache.log4j.Logger;
 import org.apache.wicket.AttributeModifier;
 import org.apache.wicket.ajax.AjaxRequestTarget;
 import org.apache.wicket.ajax.form.AjaxFormComponentUpdatingBehavior;
@@ -54,8 +53,6 @@ import com.proit.wicket.components.EventoSearchAutoCompleteTextField;
 @AuthorizeInstantiation({"Administrador","Desarrollador","Solicitante Facturas Ventas","Editor Solicitudes Factura"})
 public class RegistrarSolicitudFacturaVentaPage extends FacturarOnLineBasePage {
 	private static final long serialVersionUID = 1L;
-	
-	protected static Logger log = Logger.getLogger(RegistrarSolicitudFacturaVentaPage.class.getName());
 
 	private ClienteService clienteService;
 	
@@ -430,7 +427,7 @@ public class RegistrarSolicitudFacturaVentaPage extends FacturarOnLineBasePage {
 					solicitudFacturaVentaService.createOrUpdate(solicitud);
 					resultado = "OK";
 				} catch(Exception e) {
-					log.error(e.getMessage(), e);
+					e.printStackTrace();
 					textoPorPantalla = "La Solicitud de Factura Venta " + solicitud.getNro() + " no pudo ser guardada correctamente. Por favor, vuelva a intentarlo.";
 					resultado = "ERROR";
 				}
@@ -610,7 +607,7 @@ public class RegistrarSolicitudFacturaVentaPage extends FacturarOnLineBasePage {
 						resultado = "ERROR";
 					}
 				} catch(Exception e) {
-					log.error(e.getMessage(), e);
+					e.printStackTrace();
 					textoPorPantalla = "La Solicitud de Factura Venta " + solicitudFactura.getNro() + " no ha sido eliminada correctamente. Por favor, vuelva a intentarlo.";
 					resultado = "ERROR";
 				}

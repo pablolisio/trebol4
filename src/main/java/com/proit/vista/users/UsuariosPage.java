@@ -1,6 +1,5 @@
 package com.proit.vista.users;
 
-import org.apache.log4j.Logger;
 import org.apache.wicket.AttributeModifier;
 import org.apache.wicket.ajax.AjaxRequestTarget;
 import org.apache.wicket.ajax.markup.html.form.AjaxButton;
@@ -28,8 +27,6 @@ import com.proit.wicket.dataproviders.UsuariosDataProvider;
 @AuthorizeInstantiation({"Administrador","Desarrollador"})
 public class UsuariosPage extends FacturarOnLineBasePage {
 	private static final long serialVersionUID = 1L;
-	
-	protected static Logger log = Logger.getLogger(UsuariosPage.class.getName());
 	
 	private static final int RESULTADOS_POR_PAGINA = 10;
 	
@@ -138,7 +135,7 @@ public class UsuariosPage extends FacturarOnLineBasePage {
 							String textoPorPantalla = "El usuario "+usuarioSeleccionado.getNombreORazonSocial() + " " + usuarioSeleccionado.getApellido() + " ha sido eliminado.";
 							crearAlerta(textoPorPantalla, false, false);
 						} catch(Exception e) {
-							log.error(e.getMessage(), e);
+							e.printStackTrace();
 							String textoPorPantalla = "El usuario " + usuarioSeleccionado.getNombreORazonSocial() + " " + usuarioSeleccionado.getApellido() + " no pudo ser eliminado correctamente. Por favor, vuelva a intentarlo.";
 							crearAlerta(textoPorPantalla, true, false);
 						}

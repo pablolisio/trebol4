@@ -5,7 +5,6 @@ import java.text.SimpleDateFormat;
 import java.util.Iterator;
 import java.util.Locale;
 
-import org.apache.log4j.Logger;
 import org.apache.wicket.authroles.authorization.strategies.role.annotations.AuthorizeInstantiation;
 import org.apache.wicket.markup.html.WebMarkupContainer;
 import org.apache.wicket.markup.html.WebPage;
@@ -34,9 +33,7 @@ import com.proit.wicket.FacturarOnLineAuthenticatedWebSession;
 @AuthorizeInstantiation({"Administrador","Desarrollador"})
 public class RegistrarOrdenPagoNormalPage4 extends FacturarOnLineBasePage {
 	private static final long serialVersionUID = 1L;
-	
-	protected static Logger log = Logger.getLogger(RegistrarOrdenPagoNormalPage4.class.getName());
-	
+
 	private OrdenPagoService ordenPagoService;
 	private OrdenPago ordenPago;
 	private Locale locale;
@@ -98,7 +95,7 @@ public class RegistrarOrdenPagoNormalPage4 extends FacturarOnLineBasePage {
 					String alias = (proveedor!=null && proveedor.getCuentaBancaria()!=null)?proveedor.getCuentaBancaria().getAlias():null;
 					error = excelGenerator.generarExcel(ordenPago, proveedor.getRazonSocialConCUIT(), CBU, alias, locale);
 				} catch(Exception e) {
-					log.error(e.getMessage(), e);
+					e.printStackTrace();
 					error = true;
 				}
 				

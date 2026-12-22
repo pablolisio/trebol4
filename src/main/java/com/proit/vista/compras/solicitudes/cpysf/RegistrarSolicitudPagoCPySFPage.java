@@ -2,7 +2,6 @@ package com.proit.vista.compras.solicitudes.cpysf;
 
 import java.util.*;
 
-import org.apache.log4j.Logger;
 import org.apache.wicket.ajax.AjaxRequestTarget;
 import org.apache.wicket.ajax.form.AjaxFormComponentUpdatingBehavior;
 import org.apache.wicket.ajax.markup.html.AjaxFallbackLink;
@@ -50,8 +49,6 @@ import com.proit.wicket.components.ProveedorSearchAutoCompleteTextField;
 @AuthorizeInstantiation({"Administrador","Desarrollador","Solicitante Pagos"})
 public class RegistrarSolicitudPagoCPySFPage extends FacturarOnLineBasePage {
 	private static final long serialVersionUID = 1L;
-	
-	protected static Logger log = Logger.getLogger(RegistrarSolicitudPagoCPySFPage.class.getName());
 
 	private ProveedorService proveedorService;
 	
@@ -416,7 +413,7 @@ public class RegistrarSolicitudPagoCPySFPage extends FacturarOnLineBasePage {
 					textoPorPantalla = "La Solicitud de Pago " + solicitudPago.getNro() + " ha sido creada.";
 					resultado = "OK";
 				} catch(Exception e) {
-					log.error(e.getMessage(), e);
+					e.printStackTrace();
 					textoPorPantalla = "La Solicitud de Pago " + solicitudPago.getNro() + " no pudo ser creada correctamente. Por favor, vuelva a intentarlo.";
 					resultado = "ERROR";
 				}

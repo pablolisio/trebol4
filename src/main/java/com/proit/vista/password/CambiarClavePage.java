@@ -2,7 +2,6 @@ package com.proit.vista.password;
 
 import javax.mail.MessagingException;
 
-import org.apache.log4j.Logger;
 import org.apache.wicket.authroles.authorization.strategies.role.annotations.AuthorizeInstantiation;
 import org.apache.wicket.markup.html.WebPage;
 import org.apache.wicket.markup.html.form.Form;
@@ -19,8 +18,6 @@ import com.proit.vista.base.FacturarOnLinePage;
 @AuthorizeInstantiation({"Administrador","Solo Lectura","Desarrollador", "Editor Solicitudes Factura"})
 public class CambiarClavePage extends FacturarOnLineBasePage {
 	private static final long serialVersionUID = 1L;
-	
-	protected static Logger log = Logger.getLogger(CambiarClavePage.class.getName());
 	
 	private UsuarioService usuarioService;
 	
@@ -51,7 +48,7 @@ public class CambiarClavePage extends FacturarOnLineBasePage {
 					usuarioService.resetPassword(getUsuarioLogueado().getEmail(), getRuntimeConfigurationType());
 					crearAlerta("Su nueva clave ha sido enviada a su casilla de Email. Por favor, verifiquela.", false, false);
 				} catch (MessagingException e) {
-					log.error(e.getMessage(), e);
+					e.printStackTrace();
 					crearAlerta("Se ha producido un error al intentar enviarle un email a su casilla. Por favor, vuelva a intentarlo.", true, false);
 				}
 				
@@ -89,10 +86,10 @@ public class CambiarClavePage extends FacturarOnLineBasePage {
 							usuarioService.modificarClave(getUsuarioLogueado(), claveNueva, getRuntimeConfigurationType());
 							crearAlerta("La clave ha sido modificada.", false, false);
 						} catch (MessagingException e){
-							log.error(e.getMessage(), e);
+							e.printStackTrace();
 							crearAlerta("La clave ha sido modificada. Pero se ha producido un error al intentar enviarle un email a su casilla.", false, false);
 						} catch(Exception e) {
-							log.error(e.getMessage(), e);
+							e.printStackTrace();
 							crearAlerta("La clave no pudo ser modificada correctamente. Por favor, vuelva a intentarlo.", true, false);
 						}
 					}

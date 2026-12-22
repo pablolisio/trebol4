@@ -5,7 +5,6 @@ import java.util.Calendar;
 import java.util.List;
 import java.util.Optional;
 
-import org.apache.log4j.Logger;
 import org.apache.wicket.ajax.AjaxRequestTarget;
 import org.apache.wicket.ajax.markup.html.AjaxFallbackLink;
 import org.apache.wicket.ajax.markup.html.AjaxLink;
@@ -53,8 +52,6 @@ import com.proit.wicket.components.EventoSearchAutoCompleteTextField;
 @AuthorizeInstantiation({"Administrador","Desarrollador"})
 public class ConvertirAOPPage3CPySF extends ConvertirAOPPage3{
 	private static final long serialVersionUID = 1L;
-	
-	protected static Logger log = Logger.getLogger(ConvertirAOPPage3CPySF.class.getName());
 	
 	private AutoCompleteTextField<String> eventoSearchAutoComplete;
 	
@@ -264,7 +261,7 @@ public class ConvertirAOPPage3CPySF extends ConvertirAOPPage3{
 					String alias = solicitudPago.getProveedor().getCuentaBancaria()!=null?solicitudPago.getProveedor().getCuentaBancaria().getAlias():null;
 					error = excelGenerator.generarExcel(ordenPago, solicitudPago.getProveedor().getRazonSocialConCUIT(), CBU, alias, locale);
 				} catch(Exception e) {
-					log.error(e.getMessage(), e);
+					e.printStackTrace();
 					error = true;
 				}
 				

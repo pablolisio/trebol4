@@ -3,7 +3,6 @@ package com.proit.vista.caja;
 import java.util.Date;
 import java.util.List;
 
-import org.apache.log4j.Logger;
 import org.apache.wicket.ajax.AjaxRequestTarget;
 import org.apache.wicket.ajax.form.AjaxFormComponentUpdatingBehavior;
 import org.apache.wicket.authroles.authorization.strategies.role.annotations.AuthorizeInstantiation;
@@ -33,9 +32,7 @@ import com.proit.wicket.components.CustomTextFieldDouble;
 @AuthorizeInstantiation({"Administrador","Desarrollador"})
 public class EditarCajaChicaPage extends FacturarOnLineBasePage {
 	private static final long serialVersionUID = 1L;
-	
-	protected static Logger log = Logger.getLogger(EditarCajaChicaPage.class.getName());
-	
+
 	private CajaChicaService cajaChicaService;
 	
 	public EditarCajaChicaPage() {
@@ -154,7 +151,7 @@ public class EditarCajaChicaPage extends FacturarOnLineBasePage {
 			
 			cajaChicaService.createOrUpdate(cajaChica);
 		} catch(Exception e) {
-			log.error(e.getMessage(), e);
+			e.printStackTrace();
 			textoPorPantalla = "El detalle '" + cajaChica.getDetalle() + "' no pudo ser " + (esEditar ? "editado " : "creado ") + "correctamente. Por favor, vuelva a intentarlo.";
 			resultado = "ERROR";
 		}
