@@ -100,6 +100,18 @@
             <artifactId>hibernate-core</artifactId>
             <version>4.3.11.Final</version>
         </dependency>
+        <!--
+            Se fuerza una versión más reciente de Javassist porque Hibernate 4.3.11
+            utiliza una versión antigua (3.18.1-GA) que presenta problemas de acceso
+            reflexivo con Java 25 (InaccessibleObjectException al intentar acceder
+            a ClassLoader.defineClass()).
+            Esta dependencia reemplaza la versión transitiva de Hibernate.
+        -->
+        <dependency>
+            <groupId>org.javassist</groupId>
+            <artifactId>javassist</artifactId>
+            <version>3.33.0-GA</version>
+        </dependency>
         <!-- Postgresql Connection Driver -->
         <dependency>
             <groupId>org.postgresql</groupId>
